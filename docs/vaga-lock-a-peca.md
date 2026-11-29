@@ -10,7 +10,7 @@ A Vaga Lock é uma **trava de vaga**: uma barreira de aço que fica presa no ch�
 
 1. **Arco em U (a barreira).** Tubo de aço com cantos arredondados, pintado de vermelho brilhante. Na barra de cima está escrito em branco "www.vagalock.com.br". As duas pernas do U são de tubo quadrado e terminam em dobradiças.
 2. **Duas bases do arco.** Chapas vermelhas dobradas em U, presas no chão, cada uma com um pino de dobradiça. As pernas do arco giram nesses pinos.
-3. **Faixas refletivas.** Nas pernas, perto das bases, há faixa refletiva prata quadriculada, que brilha forte com o farol, e faixa vermelha refletiva. Numa delas aparece o texto "APROVADO SENATRAN" (a confirmar a norma).
+3. **Faixas refletivas.** Nas pernas, perto das bases, há faixa refletiva prata quadriculada, que brilha forte com o farol, e faixa vermelha refletiva. Nas faixas aparecem impressos "APROVADO SENATRAN" e a marca **Avery Dennison** (fabricante da fita refletiva).
 4. **Haste de apoio (o braço que arma).** Tubo quadrado vermelho, **telescópico**: um tubo mais fino corre dentro de um mais grosso, e os dois têm furos. A ponta de baixo gira numa terceira base no chão, no meio, entre as bases do arco. A ponta de cima tem uma **ponteira de borracha preta**.
 5. **Garfo de encaixe.** Um suporte em U com pino, soldado embaixo da barra de cima do arco. É nele que a ponta da haste encaixa quando a trava está armada.
 
