@@ -60,12 +60,43 @@
   </div>
 </section>
 
+<!-- ================= A PEÇA EM AÇÃO (vídeo do Higgsfield) ================= -->
+<section class="vl-film" id="como-funciona">
+  <div class="vl-film__head">
+    <p class="vl-film__kicker">A peça em ação</p>
+    <h2 class="vl-film__title">Levanta, <span class="is-red">trava</span> e pronto.</h2>
+  </div>
+  <figure class="vl-film__frame">
+    <video class="vl-film__video" src="media/vaga-lock-cinematico.mp4" poster="media/vaga-lock-cinematico.jpg"
+      autoplay muted loop playsinline preload="metadata" aria-label="Vídeo da Vaga Lock se armando na vaga"></video>
+    <button class="vl-film__sound" type="button" aria-pressed="false"><span>Ligar o som</span></button>
+  </figure>
+  <ul class="vl-film__points">
+    <li><b>Arco de aço</b> com faixa refletiva prata e vermelha, que brilha no farol.</li>
+    <li><b>Haste telescópica</b> que estica e encaixa no garfo embaixo da barra.</li>
+    <li><b>Cadeado</b> na haste: ninguém abaixa a trava sem a sua chave.</li>
+  </ul>
+</section>
+
 <!-- O resto do site entra aqui -->
-<section class="vl-next" id="como-funciona">
+<section class="vl-next" id="mais">
   <p>O resto do site entra aqui.</p>
 </section>
 <section class="vl-next" id="contato"></section>
 
 <script type="module" src="vaga-lock-3d.js"></script>
+<script>
+  // botão de som do vídeo
+  (() => {
+    const v = document.querySelector(".vl-film__video"), b = document.querySelector(".vl-film__sound");
+    if (!v || !b) return;
+    b.addEventListener("click", () => {
+      v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); }
+      b.setAttribute("aria-pressed", String(!v.muted));
+      b.querySelector("span").textContent = v.muted ? "Ligar o som" : "Desligar o som";
+    });
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); }
+  })();
+</script>
 </body>
 </html>

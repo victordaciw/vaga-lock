@@ -19,8 +19,12 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 - A rolagem vai de 0 a 1 dentro de `.vl-track` (320 vh); o hero fica preso no topo. Fases: 0–0,08 deitada; 0,08–0,42 o arco levanta; 0,42–0,64 a haste sobe; 0,66–0,82 a haste estica e encaixa; 0,85–0,97 o cadeado entra.
 - three.js r160 e as fontes estão dentro de `site/vendor/` e `site/fonts/`: o site não depende de CDN.
 
+## O vídeo
+
+- `previas/vaga-lock-cinematico.mp4` (28 s, 16:9): 5 planos gerados no Higgsfield (Seedance 2.5, 1080p, 80 créditos cada) a partir das fotos de `previas/higgsfield/`, trilha composta em código (sem direito autoral) e o logo no fim. Os clipes crus estão em `previas/higgsfield/clipes/`.
+- No site, a seção `#como-funciona` mostra a versão leve (`site/media/`), muda, com botão para ligar o som.
+
 ## O que falta
 
 - O restante do site (o Victor vai explicar).
 - As fotos que ele tirou (garagem, cadeado, peça armada) nunca chegaram como arquivo, só como imagem no chat.
-- Um vídeo cinematográfico da peça para a seção que fala dela (ideia: Higgsfield).

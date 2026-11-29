@@ -139,3 +139,26 @@ body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-f
 
 /* em telas médias a legenda bate na barra de passos: some */
 @media (max-width:1400px){.vl-hero__caption{display:none}}
+
+/* ================= A peça em ação (vídeo) ================= */
+.vl-film{position:relative;background:#fff;padding:120px 16px 110px;overflow:hidden}
+.vl-film::before{content:"";position:absolute;inset:auto -10% -30% -10%;height:70%;
+  background:radial-gradient(50% 60% at 50% 0%,rgba(215,20,29,.10),transparent 70%),radial-gradient(30% 40% at 80% 20%,rgba(255,196,0,.12),transparent 70%);pointer-events:none}
+.vl-film__head{max-width:1200px;margin:0 auto 36px;position:relative}
+.vl-film__kicker{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--vl-red)}
+.vl-film__title{margin:0;font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:clamp(48px,8vw,120px);line-height:.92;text-transform:uppercase;color:var(--vl-ink)}
+.vl-film__title .is-red{background:var(--vl-metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vl-film__frame{position:relative;max-width:1200px;margin:0 auto;border-radius:28px;overflow:hidden;
+  box-shadow:0 40px 90px -30px rgba(142,7,16,.45),0 0 0 1px rgba(20,20,20,.06);background:#111}
+.vl-film__video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.vl-film__sound{position:absolute;right:16px;bottom:16px;font:600 12px/1 "Inter",sans-serif;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--vl-ink);padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.9);cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.55));box-shadow:0 8px 24px rgba(0,0,0,.25);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.vl-film__sound[aria-pressed="true"]{color:#fff;background:var(--vl-metal);border-color:rgba(255,255,255,.4)}
+.vl-film__points{max-width:1200px;margin:28px auto 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative}
+.vl-film__points li{font-size:15px;line-height:1.5;color:#3a3d42;padding:18px 20px;border-radius:20px;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.6));border:1px solid #fff;box-shadow:0 10px 30px rgba(20,20,20,.06);
+  border-top:3px solid var(--vl-yellow)}
+.vl-film__points b{color:var(--vl-ink)}
+@media (max-width:760px){.vl-film{padding:80px 12px 70px}.vl-film__frame{border-radius:18px}.vl-film__points{grid-template-columns:1fr}}
