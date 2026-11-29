@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/vaga-lock-icone.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaga Lock · A sua vaga, sempre livre</title>
+<meta name="description" content="Vaga Lock: trava de vaga em aço, com arco, haste telescópica e cadeado. A sua vaga sempre livre para você.">
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vaga-lock.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/three.module.js",
+  "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+
+<!-- ================= HERO (a peça abre e se arma na rolagem) ================= -->
+<section class="vl-track" id="topo">
+  <div class="vl-hero">
+    <!-- fundo branco com bolhas de sabão (decidido em 29/11) -->
+    <div class="vl-hero__bg" aria-hidden="true">
+      <i class="vl-bubble b1"></i><i class="vl-bubble b2"></i><i class="vl-bubble b3"></i>
+      <i class="vl-bubble b4"></i><i class="vl-bubble b5"></i><i class="vl-bubble b6"></i>
+    </div>
+
+    <header class="vl-hero__nav">
+      <a class="vl-logo" href="#topo" aria-label="Vaga Lock">
+        <img src="img/vaga-lock-horizontal.svg" alt="Vaga Lock" width="160" height="34">
+      </a>
+      <nav class="vl-nav-glass" aria-label="Seções">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#contato" class="is-cta">Quero a minha</a>
+      </nav>
+    </header>
+
+    <h1 class="vl-hero__wall" aria-label="A sua vaga sempre livre, todo dia">
+      <span class="l1"><span>A SUA</span> <span>VAGA</span></span>
+      <span class="l2"><span>SEMPRE</span> <span class="is-red">LIVRE</span></span>
+      <span class="l3"><span>TODO</span> <span>DIA</span></span>
+    </h1>
+
+    <div class="vl-hero__stage" aria-hidden="true">
+      <img class="vl-hero__fallback" src="img/vaga-lock-armada.jpg" alt="">
+      <canvas></canvas>
+    </div>
+
+    <ol class="vl-steps" aria-label="Como a trava se arma">
+      <li data-step="0">Deitada no chão</li>
+      <li data-step="1">Levanta o arco</li>
+      <li data-step="2">Sobe a haste</li>
+      <li data-step="3">Estica e encaixa</li>
+      <li data-step="4">Cadeado: travada</li>
+    </ol>
+
+    <p class="vl-hero__caption">Trava de vaga em aço <i>·</i> faixa refletiva <i>·</i> haste telescópica <i>·</i> cadeado</p>
+    <a class="vl-hero__cta" href="#como-funciona"><span>Role e veja armar</span> <b aria-hidden="true">↓</b></a>
+  </div>
+</section>
+
+<!-- O resto do site entra aqui -->
+<section class="vl-next" id="como-funciona">
+  <p>O resto do site entra aqui.</p>
+</section>
+<section class="vl-next" id="contato"></section>
+
+<script type="module" src="vaga-lock-3d.js"></script>
+</body>
+</html>

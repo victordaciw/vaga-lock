@@ -1,0 +1,28 @@
+# Vaga Lock
+
+Site da Vaga Lock, a trava de vaga em aço (www.vagalock.com.br). Repositório **privado**. Guia para o Claude em [`CLAUDE.md`](CLAUDE.md).
+
+| Pasta | O que tem |
+|---|---|
+| `site/` | O site. Abra o `index.html` por um servidor local (`python3 -m http.server` dentro de `site/`). |
+| `logo/` | O logo em SVG e PNG: horizontal, sobre vermelho, branco, empilhado e só o ícone. |
+| `docs/` | `vaga-lock-a-peca.md`: o que é a peça e como ela funciona. |
+| `previas/` | Vídeo e print do hero, para mostrar sem abrir o site. |
+| `tratado/` | Os 18 vídeos tratados (MP4) e 81 quadros em foto. |
+
+Os vídeos originais (`.MOV`, 112 MB) não estão aqui, por tamanho; ficam no Mac do Victor, em `~/Downloads`.
+
+## O hero
+
+Igual ao do DFC: texto gigante em Anton, logo no canto superior esquerdo e, no vão do meio, a trava em 3D (three.js, modelada em código a partir dos vídeos). Rolando para baixo ela sai deitada, o arco levanta, a haste sobe, estica, encaixa no garfo e o cadeado fecha; rolando para cima, faz o contrário.
+
+## Cores
+
+| | |
+|---|---|
+| Vermelho Vaga Lock | `#D7141D` |
+| Vermelho escuro | `#8E0710` |
+| Vermelho-coral | `#FF4A3F` |
+| Amarelo | `#FFC400` |
+| Tinta | `#141414` |
+| Fundo | branco, com bolhas de sabão |

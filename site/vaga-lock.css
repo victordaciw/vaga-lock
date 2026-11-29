@@ -1,0 +1,141 @@
+/* ================= Vaga Lock ================= */
+@font-face{font-family:"Anton";src:url(fonts/anton-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --vl-red:#d7141d;
+  --vl-red-deep:#8e0710;
+  --vl-red-hot:#ff4a3f;
+  --vl-yellow:#ffc400;
+  --vl-yellow-soft:#ffe27a;
+  --vl-ink:#141414;
+  --vl-mute:#6b6f76;
+  --vl-white:#ffffff;
+  --vl-paper:#f6f6f4;
+  --vl-metal:linear-gradient(180deg,#ff6a5f 0%,#e11b24 38%,#9c0a12 52%,#e2232b 72%,#ff8a7f 100%);
+}
+html,body{margin:0;background:var(--vl-white);color:var(--vl-ink)}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+
+/* a trilha dá o tempo de rolagem; o hero fica preso no topo enquanto a peça se arma */
+.vl-track{position:relative;height:320vh;height:320svh}
+.vl-hero{
+  position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;isolation:isolate;
+  display:flex;flex-direction:column;justify-content:center;padding:88px 0 96px;
+  background:radial-gradient(120% 85% at 54% 60%,#ffffff 0%,#fbfaf7 55%,#f1efea 100%);
+  touch-action:pan-y;
+}
+.vl-hero a{color:inherit;text-decoration:none}
+
+/* ---------- fundo: branco com bolhas de sabão ---------- */
+.vl-hero__bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.vl-hero__bg::before{content:"";position:absolute;inset:-20%;
+  background:
+    radial-gradient(38% 30% at 78% 28%,rgba(255,196,0,.16),transparent 70%),
+    radial-gradient(34% 30% at 22% 76%,rgba(215,20,29,.10),transparent 70%)}
+.vl-bubble{position:absolute;display:block;border-radius:50%;
+  background:
+    radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 6%,rgba(255,255,255,0) 16%),
+    radial-gradient(circle at 70% 78%,rgba(255,255,255,.55) 0 4%,rgba(255,255,255,0) 12%),
+    radial-gradient(circle at 50% 50%,rgba(255,255,255,0) 58%,rgba(255,196,0,.16) 72%,rgba(215,20,29,.20) 84%,rgba(120,180,255,.22) 93%,rgba(255,255,255,.5) 99%);
+  box-shadow:inset 0 0 18px rgba(255,255,255,.7),0 6px 24px rgba(20,20,20,.05);
+  -webkit-backdrop-filter:blur(2px) saturate(140%);backdrop-filter:blur(2px) saturate(140%);
+  animation:vl-float 14s ease-in-out infinite}
+.b1{width:120px;height:120px;left:6%;top:18%;animation-duration:16s}
+.b2{width:64px;height:64px;left:30%;top:70%;animation-duration:12s;animation-delay:-4s}
+.b3{width:180px;height:180px;right:4%;top:10%;animation-duration:19s;animation-delay:-8s}
+.b4{width:40px;height:40px;right:28%;top:22%;animation-duration:10s;animation-delay:-2s}
+.b5{width:92px;height:92px;right:12%;bottom:12%;animation-duration:15s;animation-delay:-6s}
+.b6{width:28px;height:28px;left:46%;top:14%;animation-duration:9s;animation-delay:-3s}
+@keyframes vl-float{0%,100%{transform:translate3d(0,0,0)}33%{transform:translate3d(10px,-18px,0)}66%{transform:translate3d(-8px,10px,0)}}
+
+/* ---------- topo: logo no canto superior esquerdo + menu de vidro ---------- */
+.vl-hero__nav{position:absolute;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:16px;z-index:6}
+.vl-logo{display:inline-flex;align-items:center}
+.vl-logo img{display:block;height:38px;width:auto;filter:drop-shadow(0 2px 6px rgba(215,20,29,.16))}
+.vl-nav-glass{display:flex;gap:4px;padding:5px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.38));
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 30px rgba(20,20,20,.08),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(20,20,20,.06);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+.vl-nav-glass a{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:9px 14px;border-radius:999px;transition:background .2s,color .2s}
+.vl-nav-glass a:hover{background:rgba(20,20,20,.05)}
+.vl-nav-glass a.is-cta{color:#fff;background:var(--vl-metal);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 14px rgba(215,20,29,.35)}
+
+/* ---------- o paredão de texto (igual ao DFC) ---------- */
+.vl-hero__wall{position:relative;z-index:1;margin:0;font-family:"Anton",Impact,"Arial Narrow",sans-serif;font-weight:400;
+  font-size:min(15vw,230px);font-size:min(15vw,24svh,230px);line-height:.88;letter-spacing:.004em;text-transform:uppercase;white-space:nowrap;
+  user-select:none;-webkit-user-select:none;color:var(--vl-ink)}
+.vl-hero__wall>span{display:flex;justify-content:space-between;padding:0 16px}
+.vl-hero__wall .l1{justify-content:flex-start;gap:.234em}
+.vl-hero__wall .is-red{background:var(--vl-metal);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 rgba(142,7,16,.18))}
+
+/* ---------- palco da peça 3D ---------- */
+.vl-hero__stage{position:absolute;left:57.5%;top:57%;z-index:3;width:min(46.8vw,780px);width:min(46.8vw,78svh,780px);aspect-ratio:13/10;
+  transform:translate(-50%,-50%);pointer-events:none}
+.vl-hero__stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s ease;
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 80%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 80%,transparent 100%)}
+.vl-hero__stage.is-on canvas{opacity:1}
+.vl-hero__fallback{position:absolute;inset:12%;width:76%;height:76%;object-fit:cover;border-radius:28px;opacity:0;transition:opacity .4s}
+.vl-hero__stage.is-off .vl-hero__fallback{opacity:1}
+
+/* ---------- os passos (vidro) ---------- */
+.vl-steps{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:5;margin:0;padding:4px;list-style:none;display:flex;gap:4px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.35));border:1px solid #fff;box-shadow:0 8px 30px rgba(20,20,20,.08);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+.vl-steps li{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--vl-mute);
+  padding:7px 12px 7px 26px;border-radius:999px;position:relative;width:max-content;
+  background:transparent;border:1px solid transparent;transition:color .3s,background .3s,box-shadow .3s}
+.vl-steps li::before{content:"";position:absolute;left:10px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;
+  background:#d9d9d6;transition:background .3s,box-shadow .3s}
+.vl-steps li.is-done{color:var(--vl-ink)}
+.vl-steps li.is-done::before{background:var(--vl-red)}
+.vl-steps li.is-now{color:var(--vl-ink);background:#fff;border-color:rgba(255,196,0,.6);box-shadow:0 4px 14px rgba(20,20,20,.08)}
+.vl-steps li.is-now::before{background:var(--vl-yellow);box-shadow:0 0 0 3px rgba(255,196,0,.3)}
+
+.vl-hero__caption{position:absolute;right:16px;bottom:24px;margin:0;width:min(270px,36vw);font-size:12px;line-height:1.56;
+  letter-spacing:.02em;text-transform:uppercase;color:var(--vl-ink);z-index:4}
+.vl-hero__caption i{font-style:normal;color:var(--vl-red)}
+.vl-hero__cta{position:absolute;left:16px;bottom:24px;z-index:4;display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:10px 16px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.4));border:1px solid #fff;
+  box-shadow:0 8px 24px rgba(20,20,20,.08),inset 0 -2px 0 var(--vl-yellow);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .2s}
+.vl-hero__cta b{color:var(--vl-red);display:inline-block;animation:vl-nudge 1.6s ease-in-out infinite}
+.vl-hero__cta:hover{transform:translateY(-2px)}
+@keyframes vl-nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+/* ---------- celular e tablet em pé ---------- */
+@media (max-width:760px),(orientation:portrait) and (max-width:1100px){
+  .vl-hero{--fs:min(23vw,10vh);--sw:min(100vw,52vh);padding:72px 0 120px;justify-content:flex-start}
+  @supports (height:1svh){.vl-hero{--fs:min(23vw,10svh);--sw:min(100vw,52svh)}}
+  .vl-hero__wall{font-size:var(--fs);line-height:.9}
+  .vl-hero__wall>span{display:block;padding:0}
+  .vl-hero__wall .l1{padding-left:16px}
+  .vl-hero__wall .l2>span,.vl-hero__wall .l3>span{display:block}
+  .vl-hero__wall .l2>span:first-child,.vl-hero__wall .l3>span:first-child{text-align:right;padding-right:16px}
+  .vl-hero__wall .l2>span:last-child,.vl-hero__wall .l3>span:last-child{padding-left:16px}
+  .vl-hero__stage{width:var(--sw);left:50%;top:calc(56px + 4.5 * var(--fs));transform:translate(-50%,0)}
+  .vl-nav-glass a:not(.is-cta){display:none}
+  .vl-steps{bottom:62px}
+  .vl-steps li{display:none}
+  .vl-steps li.is-now{display:block}
+  .vl-hero__caption{display:none}
+  .vl-hero__cta{left:50%;transform:translateX(-50%);bottom:16px}
+  .vl-hero__cta:hover{transform:translateX(-50%)}
+}
+@media (prefers-reduced-motion:reduce){
+  .vl-bubble,.vl-hero__cta b{animation:none}
+  .vl-hero__stage canvas{transition:none}
+}
+
+/* ---------- espaço para o resto do site ---------- */
+.vl-next{min-height:100vh;display:grid;place-items:center;background:var(--vl-paper);color:var(--vl-mute);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.vl-next+.vl-next{min-height:40vh;background:#fff}
+
+/* em telas médias a legenda bate na barra de passos: some */
+@media (max-width:1400px){.vl-hero__caption{display:none}}

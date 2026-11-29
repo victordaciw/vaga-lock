@@ -1,0 +1,26 @@
+# Para o Claude que abrir este repositório
+
+Aqui está o site da **Vaga Lock**, a trava de vaga em aço, que o Victor Daciw está fazendo. Começou na sessão "Vaga Lock" de 28 e 29/11/2026.
+
+Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
+
+## Regras
+
+- O repositório é **privado**.
+- O site www.vagalock.com.br, impresso na peça, não respondia em 29/11/2026. Medidas, preço, instalação, garantia e contatos estão "a confirmar" no documento. Não invente esses dados.
+- O fundo do site é **branco**. Em 29/11 o Victor testou um fundo animado vermelho (ShaderGradient) e não gostou.
+- O logo foi feito à mão em SVG (`logo/`), com a fonte Anton convertida em curvas. O ícone é a própria peça.
+- A terceira linha do hero era "PRA VOCÊ"; virou "TODO DIA" porque o acento do Ê batia no "LIVRE" de cima.
+- O Victor escreve em português, direto e sem jargão. Mostre resultado com print ou vídeo.
+
+## Como o hero funciona
+
+- `site/vaga-lock-3d.js`: a peça inteira em código (arco, faixas refletivas, bases com dobradiça, garfo, haste telescópica, ponteira de borracha, cadeado). As medidas estão no topo do arquivo, estimadas pelos vídeos.
+- A rolagem vai de 0 a 1 dentro de `.vl-track` (320 vh); o hero fica preso no topo. Fases: 0–0,08 deitada; 0,08–0,42 o arco levanta; 0,42–0,64 a haste sobe; 0,66–0,82 a haste estica e encaixa; 0,85–0,97 o cadeado entra.
+- three.js r160 e as fontes estão dentro de `site/vendor/` e `site/fonts/`: o site não depende de CDN.
+
+## O que falta
+
+- O restante do site (o Victor vai explicar).
+- As fotos que ele tirou (garagem, cadeado, peça armada) nunca chegaram como arquivo, só como imagem no chat.
+- Um vídeo cinematográfico da peça para a seção que fala dela (ideia: Higgsfield).
