@@ -6,7 +6,7 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 
 ## Regras
 
-- O repositório é **privado**.
+- O repositório é **público** (decisão do Victor em 29/11/2026). Não suba aqui senha, chave, dado de cliente nem endereço.
 - O site www.vagalock.com.br, impresso na peça, não respondia em 29/11/2026. Medidas, preço, instalação, garantia e contatos estão "a confirmar" no documento. Não invente esses dados.
 - O fundo do site é **branco**. Em 29/11 o Victor testou um fundo animado vermelho (ShaderGradient) e não gostou.
 - O logo foi feito à mão em SVG (`logo/`), com a fonte Anton convertida em curvas. O ícone é a própria peça.

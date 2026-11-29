@@ -1,6 +1,6 @@
 # Vaga Lock
 
-Site da Vaga Lock, a trava de vaga em aço (www.vagalock.com.br). Repositório **privado**. Guia para o Claude em [`CLAUDE.md`](CLAUDE.md).
+Site da Vaga Lock, a trava de vaga em aço (www.vagalock.com.br). Repositório público. Guia para o Claude em [`CLAUDE.md`](CLAUDE.md).
 
 | Pasta | O que tem |
 |---|---|
