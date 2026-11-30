@@ -219,3 +219,48 @@ body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-f
 .vl-rodape a{color:var(--vl-ink);font-weight:600}
 @media (max-width:980px){.vl-loja__grid{grid-template-columns:1fr}.vl-cart{position:static}}
 @media (max-width:560px){.vl-prod{grid-template-columns:1fr}.vl-prod img{width:100%;height:220px}.vl-faixas{grid-template-columns:1fr 1fr 1fr}}
+
+/* =====================================================================
+   Seção editorial (Como funciona + A história)
+   Tokens do guia "General Intelligence Company" que o Victor mandou.
+   ppmondwest e af são fontes exclusivas: usamos as substitutas do próprio guia,
+   Fraunces (títulos) e Inter (texto).
+   ===================================================================== */
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+.ed{
+  --color-parchment:#fefffc;--color-paper:#ffffff;--color-linen:#f9faf7;--color-ink-black:#171717;--color-graphite:#2c2c2c;
+  --color-charcoal:#444141;--color-ash:#646464;--color-fog:#b4b8b4;--color-mist:#dee2de;--color-twilight:#282834;--color-dusk:#1f1f29;
+  --color-signal-blue:#41a1cf;--color-cerulean:#0081c0;
+  --font-ppmondwest:"Fraunces","ppmondwest",Georgia,serif;--font-af:"Inter","af",ui-sans-serif,system-ui,sans-serif;
+  --shadow-subtle:rgba(0,0,0,.08) 0 1px 1px 0,rgba(0,0,0,.08) 0 4px 5px 0;--shadow-subtle-3:rgba(0,0,0,.06) 0 2px 2px 0,rgba(0,0,0,.04) 0 0 0 5px;
+  background:var(--color-parchment);color:var(--color-charcoal);font-family:var(--font-af);padding:96px 16px;letter-spacing:-.01em}
+.ed__wrap{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:64px}
+.ed__kicker{margin:0 0 12px;font:500 13px/1.3 var(--font-af);letter-spacing:-.01em;color:var(--color-ash)}
+.ed__display{margin:0;font:400 54px/1.1 var(--font-ppmondwest);letter-spacing:-.02em;color:var(--color-graphite);font-feature-settings:"liga" 0;max-width:760px}
+.ed__heading{margin:0 0 20px;font:400 40px/1.1 var(--font-ppmondwest);letter-spacing:-.02em;color:var(--color-graphite)}
+.ed__lead{margin:20px 0 0;max-width:620px;font:400 18px/1.5 var(--font-af);color:var(--color-ash)}
+.ed__passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ed-card{background:var(--color-paper);border:1px solid var(--color-mist);border-radius:12px;box-shadow:var(--shadow-subtle);overflow:hidden;display:flex;flex-direction:column}
+.ed-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.ed-card__txt{padding:16px;display:flex;flex-direction:column;gap:8px}
+.ed-card__n{font:500 13px/1 var(--font-af);color:var(--color-signal-blue)}
+.ed-card h3{margin:0;font:400 27px/1.2 var(--font-ppmondwest);letter-spacing:-.04em;color:var(--color-graphite)}
+.ed-card p{margin:0;font:400 15px/1.5 var(--font-af);color:var(--color-charcoal)}
+.ed__historia{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;padding-top:32px;border-top:1px solid var(--color-mist)}
+.ed__fig{margin:0;position:sticky;top:24px}
+.ed__fig img{display:block;width:100%;border-radius:16px;border:1px solid var(--color-mist)}
+.ed__fig figcaption{margin-top:8px;font:500 13px/1.3 var(--font-af);color:var(--color-ash)}
+.ed__texto p{margin:0 0 16px;font:400 16px/1.5 var(--font-af);color:var(--color-charcoal)}
+.ed__texto .ed__serif{font:400 27px/1.5 var(--font-ppmondwest);letter-spacing:-.04em;color:var(--color-graphite)}
+.ed__texto .ed__nota{margin-top:24px;padding:16px;border-radius:12px;background:var(--color-linen);border:1px solid var(--color-mist);font-size:15px;color:var(--color-ash)}
+.ed-azul{background:var(--color-cerulean);color:#fff;border-radius:24px;padding:80px;box-shadow:var(--shadow-subtle-3);display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+.ed-azul__frase{margin:0;font:400 48px/1.1 var(--font-ppmondwest);letter-spacing:-.02em}
+.ed-azul__lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ed-azul__lista li{font:400 16px/1.5 var(--font-af);padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.25)}
+.ed-btn{display:inline-flex;align-items:center;gap:8px;width:max-content;padding:8px 16px;border-radius:8px;font:500 15px/1 var(--font-af);letter-spacing:-.01em;text-decoration:none}
+.ed-btn--claro{grid-column:2;border:1px solid #fff;color:#fff;background:transparent}
+.ed-btn--claro:hover{background:rgba(255,255,255,.12)}
+@media (max-width:980px){.ed__passos{grid-template-columns:1fr 1fr}.ed__historia{grid-template-columns:1fr}.ed__fig{position:static}.ed-azul{grid-template-columns:1fr;padding:48px 28px}.ed-btn--claro{grid-column:auto}}
+@media (max-width:560px){.ed{padding:72px 16px}.ed__display{font-size:40px}.ed__heading{font-size:32px}.ed__passos{grid-template-columns:1fr}.ed-azul__frase{font-size:36px}.ed__texto .ed__serif{font-size:22px}}

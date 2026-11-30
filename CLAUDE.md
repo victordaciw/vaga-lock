@@ -24,7 +24,15 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 - `previas/vaga-lock-cinematico.mp4` (28 s, 16:9): 5 planos gerados no Higgsfield (Seedance 2.5, 1080p, 80 créditos cada) a partir das fotos de `previas/higgsfield/`, trilha composta em código (sem direito autoral) e o logo no fim. Os clipes crus estão em `previas/higgsfield/clipes/`.
 - No site, a seção `#como-funciona` mostra a versão leve (`site/media/`), muda, com botão para ligar o som.
 
+## As seções depois do vídeo
+
+- `#historia` (Como funciona + A história): estilo editorial do guia "General Intelligence Company" que o Victor mandou em 30/11 (tokens em `.ed` no CSS). As fontes exclusivas do guia (ppmondwest, af) foram trocadas pelas substitutas que o próprio guia indica: Fraunces e Inter.
+- A história do "Marcelo, vaga 6" é **ficção** pedida pelo Victor e está marcada no site como personagem. Não transformar em depoimento real.
+- O plano 5 do Higgsfield escreve ".com.jr" na barra: não usar quadros dele onde o texto aparece.
+- `#loja`: preços em `site/loja/precos.js` (fonte única, usada também pelo servidor em `worker/`). Frete grátis: `site/loja/regiao.js`. Sem `API` em `site/loja/config.js`, o pedido fecha no WhatsApp.
+
 ## O que falta
 
-- O restante do site (o Victor vai explicar).
+- Publicar o servidor da loja (Cloudflare) e cadastrar as chaves do Stripe e do Melhor Envio; depois pôr o endereço em `site/loja/config.js`.
+- Confirmar o CEP de saída no Cambuí e o peso e as medidas reais da caixa (hoje estimados).
 - As fotos que ele tirou (garagem, cadeado, peça armada) nunca chegaram como arquivo, só como imagem no chat.
