@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="img/vaga-lock-icone.svg" type="image/svg+xml">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <title>Vaga Lock · A sua vaga, sempre livre</title>
 <meta name="description" content="Vaga Lock: trava de vaga em aço, com arco, haste telescópica e cadeado. A sua vaga sempre livre para você.">
 <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -47,7 +48,7 @@
       <canvas></canvas>
     </div>
 
-    <ol class="vl-steps" aria-label="Como a trava se arma">
+    <ol class="vl-steps" aria-label="Como a trava se arma" data-total="5">
       <li data-step="0">Deitada no chão</li>
       <li data-step="1">Levanta o arco</li>
       <li data-step="2">Sobe a haste</li>
@@ -67,8 +68,9 @@
     <h2 class="vl-film__title">Levanta, <span class="is-red">trava</span> e pronto.</h2>
   </div>
   <figure class="vl-film__frame">
-    <video class="vl-film__video" src="media/vaga-lock-cinematico.mp4" poster="media/vaga-lock-cinematico.jpg"
-      autoplay muted loop playsinline preload="metadata" aria-label="Vídeo da Vaga Lock se armando na vaga"></video>
+    <video class="vl-film__video" poster="media/vaga-lock-cinematico.jpg"
+      data-src="media/vaga-lock-cinematico.mp4" data-src-celular="media/vaga-lock-cinematico-quadrado.mp4" data-poster-celular="media/vaga-lock-cinematico-quadrado.jpg"
+      muted loop playsinline preload="none" aria-label="Vídeo da Vaga Lock se armando na vaga"></video>
     <button class="vl-film__sound" type="button" aria-pressed="false"><span>Ligar o som</span></button>
   </figure>
   <ul class="vl-film__points">
@@ -150,9 +152,9 @@
           <h3>Vaga Lock</h3>
           <p>Trava de vaga em aço, com faixa refletiva, haste telescópica e bases de fixação.</p>
           <ul class="vl-faixas" aria-label="Preço por quantidade">
-            <li data-faixa="1-5"><span>1 a 5</span><b>R$ 100,00</b></li>
-            <li data-faixa="6-50"><span>6 a 50</span><b>R$ 90,00 <i>−10%</i></b></li>
-            <li data-faixa="51-0"><span>51 ou mais</span><b>R$ 85,00 <i>−15%</i></b></li>
+            <li data-faixa="1-5"><span>1 a 5</span><b>R$&nbsp;100,00</b></li>
+            <li data-faixa="6-50"><span>6 a 50</span><b>R$&nbsp;90,00 <i>−10%</i></b></li>
+            <li data-faixa="51-0"><span>51 ou mais</span><b>R$&nbsp;85,00 <i>−15%</i></b></li>
           </ul>
           <div class="vl-qtd" data-qtd="pecas"><button type="button" data-menos aria-label="Menos">−</button><input type="number" min="0" inputmode="numeric" aria-label="Quantidade de peças"><button type="button" data-mais aria-label="Mais">+</button></div>
         </div>
@@ -162,7 +164,7 @@
         <img src="img/loja-cadeado.jpg" alt="Cadeado de latão na haste" loading="lazy">
         <div class="vl-prod__info">
           <h3>Cadeado</h3>
-          <p>Cadeado de latão que tranca a haste. <b>R$ 35,00</b> avulso, ou <b>+ R$ 20,00</b> junto com cada peça.</p>
+          <p>Cadeado de latão que tranca a haste. <b>R$&nbsp;35,00</b> avulso, ou <b>+&nbsp;R$&nbsp;20,00</b> junto com cada peça.</p>
           <p class="vl-prod__preco" data-preco-cadeado></p>
           <div class="vl-qtd" data-qtd="cadeados"><button type="button" data-menos aria-label="Menos">−</button><input type="number" min="0" inputmode="numeric" aria-label="Quantidade de cadeados"><button type="button" data-mais aria-label="Mais">+</button></div>
         </div>
@@ -172,27 +174,31 @@
         <img src="img/loja-instalacao.jpg" alt="Vaga Lock instalada no estacionamento" loading="lazy">
         <div class="vl-prod__info">
           <h3>Instalação</h3>
-          <p>A gente vai até a sua vaga e fixa a peça no chão. <b>R$ 320,00 por vaga.</b></p>
+          <p>A gente vai até a sua vaga e fixa a peça no chão. <b>R$&nbsp;320,00 por vaga.</b></p>
           <p class="vl-lote" hidden>A partir de 5 vagas é instalação em lote: o valor é combinado no WhatsApp.</p>
           <div class="vl-qtd" data-qtd="vagas"><button type="button" data-menos aria-label="Menos">−</button><input type="number" min="0" inputmode="numeric" aria-label="Quantidade de vagas para instalar"><button type="button" data-mais aria-label="Mais">+</button></div>
         </div>
       </article>
     </div>
 
-    <aside class="vl-cart" aria-label="Seu pedido">
+    <aside class="vl-cart" id="vl-pedido" aria-label="Seu pedido">
       <h3>Seu pedido</h3>
       <ul class="vl-cart__linhas"></ul>
       <div class="vl-frete">
         <label for="vl-cep">CEP de entrega</label>
-        <div class="vl-frete__row"><input id="vl-cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000"><button type="button" class="vl-frete__btn">Calcular</button></div>
+        <div class="vl-frete__row"><input id="vl-cep" inputmode="numeric" autocomplete="postal-code" enterkeyhint="go" placeholder="00000-000" maxlength="9"><button type="button" class="vl-frete__btn">Calcular</button></div>
         <p class="vl-frete__msg">Grátis até 50 km do Cambuí (DDD 19). Fora disso, Correios.</p>
         <div class="vl-frete__ops"></div>
       </div>
-      <p class="vl-cart__total">Total <b>R$ 0,00</b></p>
+      <p class="vl-cart__total">Total <b>R$&nbsp;0,00</b></p>
       <button type="button" class="vl-pagar" disabled><span>Pagamento online em breve</span></button>
       <a class="vl-zap" href="#" target="_blank" rel="noopener"><span>Fechar pelo WhatsApp</span></a>
       <p class="vl-cart__aviso" role="status"></p>
     </aside>
+  </div>
+  <div class="vl-barra" aria-label="Resumo do pedido">
+    <p class="vl-barra__total"><small>Total</small><b>R$&nbsp;0,00</b></p>
+    <a class="vl-barra__btn" href="#vl-pedido">Ver pedido</a>
   </div>
 </section>
 
@@ -204,16 +210,24 @@
 <script type="module" src="vaga-lock-3d.js"></script>
 <script type="module" src="loja/loja.js"></script>
 <script>
-  // botão de som do vídeo
+  // vídeo: carrega só quando aparece; no celular usa a versão quadrada; pausa fora da tela
   (() => {
     const v = document.querySelector(".vl-film__video"), b = document.querySelector(".vl-film__sound");
-    if (!v || !b) return;
-    b.addEventListener("click", () => {
-      v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); }
+    if (!v) return;
+    const celular = matchMedia("(max-width: 760px)").matches;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (celular) v.poster = v.dataset.posterCelular;
+    const carregar = () => { if (!v.src) { v.src = celular ? v.dataset.srcCelular : v.dataset.src; } };
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { carregar(); if (!reduce) v.play().catch(() => {}); }
+      else v.pause();
+    }, { threshold: 0.35 }).observe(v);
+    if (b) b.addEventListener("click", () => {
+      carregar();
+      v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); }
       b.setAttribute("aria-pressed", String(!v.muted));
       b.querySelector("span").textContent = v.muted ? "Ligar o som" : "Desligar o som";
     });
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); }
   })();
 </script>
 </body>

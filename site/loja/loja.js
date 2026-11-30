@@ -16,7 +16,16 @@ function iniciar() {
     linhas: $(".vl-cart__linhas", root), total: $(".vl-cart__total b", root), freteMsg: $(".vl-frete__msg", root),
     freteOps: $(".vl-frete__ops", root), pagar: $(".vl-pagar", root), zap: $(".vl-zap", root), aviso: $(".vl-cart__aviso", root),
     cep: $("#vl-cep", root),
+    barra: $(".vl-barra", root), barraTotal: $(".vl-barra__total b", root),
   };
+
+  // barra fixa (celular): aparece enquanto a pessoa vê os produtos e some quando o resumo do pedido está na tela
+  if (out.barra && "IntersectionObserver" in window) {
+    let veProdutos = false, vePedido = false;
+    const atualizar = () => out.barra.classList.toggle("is-on", veProdutos && !vePedido);
+    new IntersectionObserver(([e]) => { veProdutos = e.isIntersecting; atualizar(); }, { rootMargin: "0px 0px -30% 0px" }).observe($(".vl-produtos", root));
+    new IntersectionObserver(([e]) => { vePedido = e.isIntersecting; atualizar(); }, { threshold: 0.15 }).observe($(".vl-cart", root));
+  }
   out.cep.value = st.cep;
 
   // aviso de volta do Stripe
@@ -63,6 +72,7 @@ function iniciar() {
       + (p.precisaEnvio ? `<li class="is-frete"><span>Frete${st.frete ? ` · ${st.frete.nome}` : ""}</span><b>${st.frete ? (st.frete.valor ? brl(st.frete.valor) : "grátis") : "calcule abaixo"}</b></li>` : "");
     if (!p.linhas.length && !p.instalacaoConsultar) out.linhas.innerHTML = `<li class="is-vazio"><span>Seu carrinho está vazio.</span></li>`;
     out.total.textContent = brl(p.subtotal + (st.frete?.valor || 0)) + (p.instalacaoConsultar ? " + instalação" : "");
+    if (out.barraTotal) out.barraTotal.textContent = brl(p.subtotal + (st.frete?.valor || 0));
 
     const precisaFrete = p.precisaEnvio && !st.frete;
     const podeStripe = !!API && p.linhas.length && !p.instalacaoConsultar && !precisaFrete;

@@ -31,6 +31,10 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 - O plano 5 do Higgsfield escreve ".com.jr" na barra: não usar quadros dele onde o texto aparece.
 - `#loja`: preços em `site/loja/precos.js` (fonte única, usada também pelo servidor em `worker/`). Frete grátis: `site/loja/regiao.js`. Sem `API` em `site/loja/config.js`, o pedido fecha no WhatsApp.
 
+## Celular
+
+- Passada de usabilidade em 30/11/2026: regras, fontes e números em `docs/celular.md`. Antes de mexer no layout do celular, leia esse arquivo e confira em 360, 390 e 430 px de largura (nada pode vazar para o lado; toque ≥ 44 px; texto ≥ 16 px).
+
 ## O que falta
 
 - Publicar o servidor da loja (Cloudflare) e cadastrar as chaves do Stripe e do Melhor Envio; depois pôr o endereço em `site/loja/config.js`.

@@ -279,6 +279,37 @@ function makeLock(M) {
   return { group: shadowy(g), shackle };
 }
 
+/* ---------------- celular: cada linha do título ocupa a largura toda ---------------- */
+const NARROW = matchMedia("(max-width: 760px), (orientation: portrait) and (max-width: 1100px)");
+let lastFitW = 0;
+function fitWall(force) {
+  const wall = document.querySelector(".vl-hero__wall");
+  if (!wall) return;
+  const lines = [...wall.children];
+  if (!NARROW.matches) { lines.forEach((l) => (l.style.fontSize = "")); wall.classList.remove("is-fit"); lastFitW = 0; return; }
+  const cw = wall.clientWidth;
+  if (!force && cw === lastFitW) return; // a barra de endereço do celular muda a altura: não refaz à toa
+  lastFitW = cw;
+  wall.classList.add("is-fit");
+  const cs = getComputedStyle(wall);
+  const avail = cw - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const sizes = lines.map((l) => {
+    l.style.fontSize = "100px"; l.style.display = "inline-block";
+    const w = l.getBoundingClientRect().width; l.style.display = "";
+    return w > 0 ? (100 * avail) / w : 0;
+  });
+  // o título não passa de 34% da altura da tela, para sobrar espaço para a peça
+  const maxH = (window.visualViewport?.height || innerHeight) * 0.34;
+  const total = sizes.reduce((a, x) => a + x * 0.9, 0);
+  const k = total > maxH ? maxH / total : 1;
+  lines.forEach((l, i) => (l.style.fontSize = (sizes[i] * k).toFixed(2) + "px"));
+}
+fitWall(true);
+if (document.fonts?.ready) document.fonts.ready.then(() => fitWall(true));
+let fitTimer = 0;
+addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => fitWall(false), 120); });
+NARROW.addEventListener?.("change", () => fitWall(true));
+
 /* ---------------- montagem da cena ---------------- */
 async function init() {
   const root = document.querySelector(".vl-hero");
@@ -297,7 +328,7 @@ async function init() {
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.9;
-  renderer.setPixelRatio(min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(min(window.devicePixelRatio || 1, touchOnly ? 1.75 : 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -312,7 +343,7 @@ async function init() {
   const key = new THREE.DirectionalLight(0xfff4ea, 2.6);
   key.position.set(1.1, 2.4, 1.5);
   key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.mapSize.set(touchOnly ? 1024 : 2048, touchOnly ? 1024 : 2048);
   Object.assign(key.shadow.camera, { left: -0.9, right: 0.9, top: 0.9, bottom: -0.9, near: 0.5, far: 6 });
   key.shadow.bias = -0.0004; key.shadow.normalBias = 0.01;
   scene.add(key);
@@ -375,9 +406,12 @@ async function init() {
 
   /* ---------- câmera ---------- */
   const target = new THREE.Vector3();
+  const T_HALF = Math.tan((camera.fov / 2) * DEG);
+  // distância que faz a peça (≈1,04 m de largura com folga, 0,84 m de altura) caber no palco
+  const fitDist = () => max(0.42 / T_HALF, 0.52 / (T_HALF * camera.aspect));
   function placeCamera(ta, mx, my) {
     const el = lerp(42, 13, ta) * DEG - my * 6 * DEG;
-    const dist = lerp(2.5, 2.35, ta);
+    const dist = NARROW.matches ? lerp(fitDist() * 1.12, fitDist(), ta) : lerp(2.5, 2.35, ta);
     target.set(0, lerp(0.02, 0.27, ta), lerp(-0.22, 0.02, ta));
     camera.position.set(target.x, target.y + dist * sin(el), target.z + dist * cos(el));
     camera.lookAt(target);
@@ -409,7 +443,7 @@ async function init() {
   pose(0); placeCamera(0, 0, 0);
   try { await renderer.compileAsync(scene, camera); } catch (e) {}
 
-  let pv = reduce ? 1 : progress(), last = performance.now(), lastKey = "", shown = false, raf = 0, visible = true;
+  let pv = reduce ? 1 : progress(), last = performance.now(), lastKey = "", shown = false, raf = 0, visible = true, lastDraw = 0;
   const loop = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
   new IntersectionObserver((es) => { visible = es[0].isIntersecting; loop(); }).observe(root);
   addEventListener("scroll", loop, { passive: true });
@@ -425,7 +459,9 @@ async function init() {
     const k = 1 - Math.exp(-dt * (touchOnly ? 3 : 8));
     mx += (ax - mx) * k; my += (ay - my) * k;
     const keyStr = pv.toFixed(4) + "|" + mx.toFixed(3) + "|" + my.toFixed(3);
-    if (needs || keyStr !== lastKey) {
+    const idleSway = touchOnly && !needs && p === pv && now - lastInput > 2600;
+    if ((needs || keyStr !== lastKey) && !(idleSway && now - lastDraw < 40)) {
+      lastDraw = now;
       const ta = pose(pv);
       rig.rotation.y = (-34 + mx * 22 + pv * 30) * DEG;
       placeCamera(ta, mx, my);
