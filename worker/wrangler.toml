@@ -1,0 +1,10 @@
+name = "vaga-lock-loja"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+SITE_URL = "https://victordaciw.github.io/vaga-lock/site/"
+ALLOWED_ORIGINS = "https://victordaciw.github.io"
+
+# Segredos (não ficam aqui): STRIPE_SECRET_KEY e MELHOR_ENVIO_TOKEN,
+# cadastrados no painel da Cloudflare ou com `npx wrangler secret put NOME`.

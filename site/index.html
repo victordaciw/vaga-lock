@@ -32,7 +32,7 @@
       </a>
       <nav class="vl-nav-glass" aria-label="Seções">
         <a href="#como-funciona">Como funciona</a>
-        <a href="#contato" class="is-cta">Quero a minha</a>
+        <a href="#loja" class="is-cta">Quero a minha</a>
       </nav>
     </header>
 
@@ -78,13 +78,75 @@
   </ul>
 </section>
 
-<!-- O resto do site entra aqui -->
-<section class="vl-next" id="mais">
-  <p>O resto do site entra aqui.</p>
+<!-- ================= LOJA ================= -->
+<section class="vl-loja" id="loja">
+  <div class="vl-loja__head">
+    <p class="vl-film__kicker">Loja</p>
+    <h2 class="vl-film__title">Garanta a <span class="is-red">sua vaga</span>.</h2>
+    <p class="vl-loja__lead">Peça, cadeado e instalação. Frete grátis até 50 km do Cambuí, em Campinas (DDD 19).</p>
+  </div>
+
+  <div class="vl-loja__grid">
+    <div class="vl-produtos">
+      <article class="vl-prod">
+        <img src="img/loja-peca.jpg" alt="Vaga Lock armada com cadeado" loading="lazy">
+        <div class="vl-prod__info">
+          <h3>Vaga Lock</h3>
+          <p>Trava de vaga em aço, com faixa refletiva, haste telescópica e bases de fixação.</p>
+          <ul class="vl-faixas" aria-label="Preço por quantidade">
+            <li data-faixa="1-5"><span>1 a 5</span><b>R$ 100,00</b></li>
+            <li data-faixa="6-50"><span>6 a 50</span><b>R$ 90,00 <i>−10%</i></b></li>
+            <li data-faixa="51-0"><span>51 ou mais</span><b>R$ 85,00 <i>−15%</i></b></li>
+          </ul>
+          <div class="vl-qtd" data-qtd="pecas"><button type="button" data-menos aria-label="Menos">−</button><input type="number" min="0" inputmode="numeric" aria-label="Quantidade de peças"><button type="button" data-mais aria-label="Mais">+</button></div>
+        </div>
+      </article>
+
+      <article class="vl-prod">
+        <img src="img/loja-cadeado.jpg" alt="Cadeado de latão na haste" loading="lazy">
+        <div class="vl-prod__info">
+          <h3>Cadeado</h3>
+          <p>Cadeado de latão que tranca a haste. <b>R$ 35,00</b> avulso, ou <b>+ R$ 20,00</b> junto com cada peça.</p>
+          <p class="vl-prod__preco" data-preco-cadeado></p>
+          <div class="vl-qtd" data-qtd="cadeados"><button type="button" data-menos aria-label="Menos">−</button><input type="number" min="0" inputmode="numeric" aria-label="Quantidade de cadeados"><button type="button" data-mais aria-label="Mais">+</button></div>
+        </div>
+      </article>
+
+      <article class="vl-prod">
+        <img src="img/loja-instalacao.jpg" alt="Vaga Lock instalada no estacionamento" loading="lazy">
+        <div class="vl-prod__info">
+          <h3>Instalação</h3>
+          <p>A gente vai até a sua vaga e fixa a peça no chão. <b>R$ 320,00 por vaga.</b></p>
+          <p class="vl-lote" hidden>A partir de 5 vagas é instalação em lote: o valor é combinado no WhatsApp.</p>
+          <div class="vl-qtd" data-qtd="vagas"><button type="button" data-menos aria-label="Menos">−</button><input type="number" min="0" inputmode="numeric" aria-label="Quantidade de vagas para instalar"><button type="button" data-mais aria-label="Mais">+</button></div>
+        </div>
+      </article>
+    </div>
+
+    <aside class="vl-cart" aria-label="Seu pedido">
+      <h3>Seu pedido</h3>
+      <ul class="vl-cart__linhas"></ul>
+      <div class="vl-frete">
+        <label for="vl-cep">CEP de entrega</label>
+        <div class="vl-frete__row"><input id="vl-cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000"><button type="button" class="vl-frete__btn">Calcular</button></div>
+        <p class="vl-frete__msg">Grátis até 50 km do Cambuí (DDD 19). Fora disso, Correios.</p>
+        <div class="vl-frete__ops"></div>
+      </div>
+      <p class="vl-cart__total">Total <b>R$ 0,00</b></p>
+      <button type="button" class="vl-pagar" disabled><span>Pagamento online em breve</span></button>
+      <a class="vl-zap" href="#" target="_blank" rel="noopener"><span>Fechar pelo WhatsApp</span></a>
+      <p class="vl-cart__aviso" role="status"></p>
+    </aside>
+  </div>
 </section>
-<section class="vl-next" id="contato"></section>
+
+<footer class="vl-rodape" id="contato">
+  <img src="img/vaga-lock-horizontal.svg" alt="Vaga Lock" width="150" height="32">
+  <p>Campinas-SP · <a href="https://wa.me/5519993658292" target="_blank" rel="noopener">(19) 99365-8292</a></p>
+</footer>
 
 <script type="module" src="vaga-lock-3d.js"></script>
+<script type="module" src="loja/loja.js"></script>
 <script>
   // botão de som do vídeo
   (() => {
