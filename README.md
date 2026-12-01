@@ -6,8 +6,10 @@ Site da Vaga Lock, a trava de vaga em aço (www.vagalock.com.br). Repositório p
 |---|---|
 | `site/` | O site. Abra o `index.html` por um servidor local (`python3 -m http.server` dentro de `site/`). |
 | `logo/` | O logo em SVG e PNG: horizontal, sobre vermelho, branco, empilhado e só o ícone. |
-| `docs/` | `vaga-lock-a-peca.md`: o que é a peça e como ela funciona. |
-| `previas/` | Vídeo e print do hero, para mostrar sem abrir o site. |
+| `docs/` | `vaga-lock-a-peca.md`: o que é a peça e como ela funciona. `celular.md`: a passada de usabilidade no celular. `diagramacao/`: o agente diagramador, as regras com fontes, o registro da pesquisa e o antes e depois do site. |
+| `.claude/agents/` | `diagramador.md`, o agente que confere a diagramação de qualquer site. Para instalar no seu Mac: `sh ferramentas/diagramacao/instalar.sh`. |
+| `ferramentas/` | `diagramacao/medir.mjs`, a régua do diagramador (Playwright). |
+| `previas/` | Vídeo e print do hero, e as comparações de antes e depois (celular e diagramação), para mostrar sem abrir o site. |
 | `tratado/` | Os 18 vídeos tratados (MP4) e 81 quadros em foto. |
 
 Os vídeos originais (`.MOV`, 112 MB) não estão aqui, por tamanho; ficam no Mac do Victor, em `~/Downloads`.

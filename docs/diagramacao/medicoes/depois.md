@@ -1,0 +1,182 @@
+# Diagramação medida: http://localhost:4321/
+
+Medido em 2026-12-01 14:13 UTC, nas larguras 360, 390, 430, 820, 1024, 1440 px. Regras e fontes: `docs/diagramacao/regras.md`. As fotos (`tela-`, `pagina-`, `marcado-<largura>.png`) não estão no repositório; rode a régua para gerá-las.
+
+## Resumo
+
+| Regra | 360 px | 390 px | 430 px | 820 px | 1024 px | 1440 px |
+|---|---|---|---|---|---|---|
+| D01 Medida da linha | ok | ok | ok | ok | 3 atenção | **1 erro** + 4 |
+| D02 Entrelinha do texto corrido | ok | ok | ok | ok | ok | ok |
+| D03 Entrelinha dos títulos | ok | ok | ok | ok | ok | ok |
+| D04 Tamanho mínimo da letra | ok | ok | ok | ok | ok | ok |
+| D05 Escala de tamanhos | ok | ok | ok | ok | ok | ok |
+| D06 Famílias de letra | 1 atenção | 1 atenção | 1 atenção | 1 atenção | 1 atenção | 1 atenção |
+| D07 Pesos | ok | ok | ok | ok | ok | ok |
+| D08 Caixa-alta | ok | ok | ok | ok | ok | ok |
+| D09 Espacejamento entre letras | ok | ok | ok | ok | ok | ok |
+| D10 Viúvas | 1 atenção | ok | 1 atenção | 1 atenção | 1 atenção | 1 atenção |
+| D11 Alinhamento do texto | ok | ok | ok | ok | ok | ok |
+| D12 Contraste | ok | ok | ok | ok | ok | ok |
+| D13 Alvos de toque | ok | ok | ok | ok | ok | ok |
+| D14 Vazamento lateral | ok | ok | ok | ok | ok | ok |
+| D15 Escala de espaçamento | 1 atenção | 1 atenção | 1 atenção | 2 atenção | 2 atenção | 2 atenção |
+| D16 Ritmo entre seções | ok | ok | ok | ok | ok | ok |
+| D17 Proximidade dos títulos | ok | ok | ok | ok | ok | ok |
+| D18 Sobretítulos | 1 atenção | 1 atenção | 1 atenção | 1 atenção | 1 atenção | 1 atenção |
+| D19 Alinhamentos e colunas | ok | ok | ok | ok | ok | 1 atenção |
+| D20 Raio dentro de raio | ok | ok | ok | ok | ok | ok |
+| D21 Legendas | ok | ok | ok | ok | ok | ok |
+| D22 Imagens | ok | ok | ok | ok | ok | ok |
+| D23 Preços | ok | ok | ok | ok | ok | ok |
+| D24 Logo | ok | ok | ok | ok | ok | ok |
+| D25 Hierarquia dos botões | ok | ok | ok | ok | ok | ok |
+| D26 Parágrafos | ok | ok | ok | ok | ok | ok |
+| D27 Hierarquia dos títulos | ok | ok | ok | ok | 1 atenção | 1 atenção |
+| D28 Idioma | ok | ok | ok | ok | ok | ok |
+| D29 Raios de canto | ok | ok | ok | ok | ok | ok |
+| D30 Mesma classe, estilos diferentes | ok | ok | ok | ok | ok | ok |
+
+Total: 360 px: 0 erros, 4 atenções · 390 px: 0 erros, 3 atenções · 430 px: 0 erros, 4 atenções · 820 px: 0 erros, 5 atenções · 1024 px: 0 erros, 9 atenções · 1440 px: 1 erros, 11 atenções
+
+## Números
+
+### 360 px (celular)
+
+- Página: 360 × 8126 px (na foto, a trilha de rolagem vl-track foi encolhida).
+- Tamanhos de letra (11): 13, 14, 16, 18, 22, 28, 36, 46.8, 62.8, 76.2, 98.8 px.
+- Famílias: Inter (2021 letras), Anton (105 letras), Fraunces (331 letras). Pesos: Inter 600, Anton 400, Inter 700, Inter 400, Inter 500, Fraunces 400.
+- Espaços (19 medidas): 1, 2, 3, 4, 6, 8, 10, 12, 16, 18, 20, 24, 28, 32, 40, 48, 64, 70, 118 px.
+- Raios (6): 4, 8, 12, 16, 20, 24 px.
+- Seções (respiro topo/base · início do texto): section#topo 10/1260 · x=16; section#como-funciona 64/64 · x=16; section#historia 64/64 · x=16; section#loja 64/64 · x=16; footer#contato 33/32 · x=16.
+- Medida da linha (média de caracteres): section#como-funciona > ul.vl-film__points > li 37; section#como-funciona > ul.vl-film__points > li 30; div.ed__wrap > header.ed__head > p.ed__lead 35; li.ed-card > div.ed-card__txt > p 38; li.ed-card > div.ed-card__txt > p 37; li.ed-card > div.ed-card__txt > p 34; li.ed-card > div.ed-card__txt > p 36; article.ed__historia > div.ed__texto > p.ed__serif 31; article.ed__historia > div.ed__texto > p 39; article.ed__historia > div.ed__texto > p 39; article.ed__historia > div.ed__texto > p.ed__nota 32; div.ed-azul > ul.ed-azul__lista > li 35; div.ed-azul > ul.ed-azul__lista > li 33; section#loja > div.vl-loja__head > p.vl-loja__lead 32; article.vl-prod > div.vl-prod__info > p 34; article.vl-prod > div.vl-prod__info > p 36.
+- Entrelinha do texto corrido: section#como-funciona > ul.vl-film__points > li 1.5; section#como-funciona > ul.vl-film__points > li 1.5; div.ed__wrap > header.ed__head > p.ed__lead 1.5; li.ed-card > div.ed-card__txt > p 1.5; li.ed-card > div.ed-card__txt > p 1.5; li.ed-card > div.ed-card__txt > p 1.5; li.ed-card > div.ed-card__txt > p 1.5; article.ed__historia > div.ed__texto > p.ed__serif 1.4; article.ed__historia > div.ed__texto > p 1.5; article.ed__historia > div.ed__texto > p 1.5; article.ed__historia > div.ed__texto > p.ed__nota 1.5; div.ed-azul > ul.ed-azul__lista > li 1.5; div.ed-azul > ul.ed-azul__lista > li 1.5; section#loja > div.vl-loja__head > p.vl-loja__lead 1.5; article.vl-prod > div.vl-prod__info > p 1.5; article.vl-prod > div.vl-prod__info > p 1.5.
+- Sobretítulos: section#como-funciona > div.vl-film__head > p.vl-film__kicker 13px uppercase → 12px até o título; div.ed__wrap > header.ed__head > p.ed__kicker 14px none → 12px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 12px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 12px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 12px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 12px até o título; article.ed__historia > div.ed__texto > p.ed__kicker 14px none → 12px até o título; section#loja > div.vl-loja__head > p.vl-film__kicker 13px uppercase → 12px até o título.
+- Botões: “QUERO A MINHA” cheio 157×44; “ROLE E VEJA ARMAR ↓” vidro 210×48; “LIGAR O SOM” vidro 128×44; “Quero a minha →” claro 280×48; “−” claro 48×48; “+” claro 48×48; “−” claro 48×48; “+” claro 48×48; “−” claro 48×48; “+” claro 48×48; “Calcular” claro 89×48; “FECHAR PELO WHATSAPP” cheio 294×52.
+- Alvos de toque menores que 44 px: 2.
+
+### 390 px (celular)
+
+- Página: 390 × 8154 px (na foto, a trilha de rolagem vl-track foi encolhida).
+- Tamanhos de letra (11): 13, 14, 16, 18, 22, 28, 36, 50.7, 68.5, 83.2, 107.8 px.
+- Famílias: Inter (2022 letras), Anton (105 letras), Fraunces (331 letras). Pesos: Inter 600, Anton 400, Inter 700, Inter 400, Inter 500, Fraunces 400.
+- Espaços (19 medidas): 1, 2, 3, 4, 6, 8, 10, 12, 16, 19.5, 20, 24, 28, 32, 40, 48, 64, 70, 118 px.
+- Raios (6): 4, 8, 12, 16, 20, 24 px.
+- Seções (respiro topo/base · início do texto): section#topo 10/1364 · x=16; section#como-funciona 64/64 · x=16; section#historia 64/64 · x=16; section#loja 64/64 · x=16; footer#contato 33/32 · x=16.
+- Medida da linha (média de caracteres): section#como-funciona > ul.vl-film__points > li 39; section#como-funciona > ul.vl-film__points > li 41; div.ed__wrap > header.ed__head > p.ed__lead 35; li.ed-card > div.ed-card__txt > p 41; li.ed-card > div.ed-card__txt > p 42; li.ed-card > div.ed-card__txt > p 42; li.ed-card > div.ed-card__txt > p 39; article.ed__historia > div.ed__texto > p.ed__serif 32; article.ed__historia > div.ed__texto > p 43; article.ed__historia > div.ed__texto > p 45; article.ed__historia > div.ed__texto > p.ed__nota 38; div.ed-azul > ul.ed-azul__lista > li 35; div.ed-azul > ul.ed-azul__lista > li 33; section#loja > div.vl-loja__head > p.vl-loja__lead 32; article.vl-prod > div.vl-prod__info > p 42; article.vl-prod > div.vl-prod__info > p 38.
+- Entrelinha do texto corrido: section#como-funciona > ul.vl-film__points > li 1.5; section#como-funciona > ul.vl-film__points > li 1.5; div.ed__wrap > header.ed__head > p.ed__lead 1.5; li.ed-card > div.ed-card__txt > p 1.5; li.ed-card > div.ed-card__txt > p 1.5; li.ed-card > div.ed-card__txt > p 1.5; li.ed-card > div.ed-card__txt > p 1.5; article.ed__historia > div.ed__texto > p.ed__serif 1.4; article.ed__historia > div.ed__texto > p 1.5; article.ed__historia > div.ed__texto > p 1.5; article.ed__historia > div.ed__texto > p.ed__nota 1.5; div.ed-azul > ul.ed-azul__lista > li 1.5; div.ed-azul > ul.ed-azul__lista > li 1.5; section#loja > div.vl-loja__head > p.vl-loja__lead 1.5; article.vl-prod > div.vl-prod__info > p 1.5; article.vl-prod > div.vl-prod__info > p 1.5.
+- Sobretítulos: section#como-funciona > div.vl-film__head > p.vl-film__kicker 13px uppercase → 12px até o título; div.ed__wrap > header.ed__head > p.ed__kicker 14px none → 12px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 12px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 12px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 12px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 12px até o título; article.ed__historia > div.ed__texto > p.ed__kicker 14px none → 12px até o título; section#loja > div.vl-loja__head > p.vl-film__kicker 13px uppercase → 12px até o título.
+- Botões: “QUERO A MINHA” cheio 157×44; “ROLE E VEJA ARMAR ↓” vidro 210×48; “LIGAR O SOM” vidro 128×44; “Quero a minha →” claro 310×48; “−” claro 48×48; “+” claro 48×48; “−” claro 48×48; “+” claro 48×48; “−” claro 48×48; “+” claro 48×48; “Calcular” claro 89×48; “FECHAR PELO WHATSAPP” cheio 324×52.
+- Alvos de toque menores que 44 px: 2.
+
+### 430 px (celular)
+
+- Página: 430 × 8354 px (na foto, a trilha de rolagem vl-track foi encolhida).
+- Tamanhos de letra (11): 13, 14, 16, 18, 22, 28, 36, 55.9, 76.1, 92.4, 119.7 px.
+- Famílias: Inter (2021 letras), Anton (105 letras), Fraunces (331 letras). Pesos: Inter 600, Anton 400, Inter 700, Inter 400, Inter 500, Fraunces 400.
+- Espaços (19 medidas): 1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 21.5, 24, 28, 32, 40, 48, 64, 70, 118 px.
+- Raios (6): 4, 8, 12, 16, 20, 24 px.
+- Seções (respiro topo/base · início do texto): section#topo 10/1504 · x=16; section#como-funciona 64/64 · x=16; section#historia 64/64 · x=16; section#loja 64/64 · x=16; footer#contato 33/32 · x=16.
+- Medida da linha (média de caracteres): section#como-funciona > ul.vl-film__points > li 39; section#como-funciona > ul.vl-film__points > li 41; div.ed__wrap > header.ed__head > p.ed__lead 42; li.ed-card > div.ed-card__txt > p 44; li.ed-card > div.ed-card__txt > p 50; li.ed-card > div.ed-card__txt > p 45; li.ed-card > div.ed-card__txt > p 43; article.ed__historia > div.ed__texto > p.ed__serif 36; article.ed__historia > div.ed__texto > p 47; article.ed__historia > div.ed__texto > p 50; article.ed__historia > div.ed__texto > p.ed__nota 38; div.ed-azul > ul.ed-azul__lista > li 35; div.ed-azul > ul.ed-azul__lista > li 44; section#loja > div.vl-loja__head > p.vl-loja__lead 44; article.vl-prod > div.vl-prod__info > p 42; article.vl-prod > div.vl-prod__info > p 45.
+- Entrelinha do texto corrido: section#como-funciona > ul.vl-film__points > li 1.5; section#como-funciona > ul.vl-film__points > li 1.5; div.ed__wrap > header.ed__head > p.ed__lead 1.5; li.ed-card > div.ed-card__txt > p 1.5; li.ed-card > div.ed-card__txt > p 1.5; li.ed-card > div.ed-card__txt > p 1.5; li.ed-card > div.ed-card__txt > p 1.5; article.ed__historia > div.ed__texto > p.ed__serif 1.4; article.ed__historia > div.ed__texto > p 1.5; article.ed__historia > div.ed__texto > p 1.5; article.ed__historia > div.ed__texto > p.ed__nota 1.5; div.ed-azul > ul.ed-azul__lista > li 1.5; div.ed-azul > ul.ed-azul__lista > li 1.5; section#loja > div.vl-loja__head > p.vl-loja__lead 1.5; article.vl-prod > div.vl-prod__info > p 1.5; article.vl-prod > div.vl-prod__info > p 1.5.
+- Sobretítulos: section#como-funciona > div.vl-film__head > p.vl-film__kicker 13px uppercase → 12px até o título; div.ed__wrap > header.ed__head > p.ed__kicker 14px none → 12px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 12px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 12px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 12px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 12px até o título; article.ed__historia > div.ed__texto > p.ed__kicker 14px none → 12px até o título; section#loja > div.vl-loja__head > p.vl-film__kicker 13px uppercase → 12px até o título.
+- Botões: “QUERO A MINHA” cheio 157×44; “ROLE E VEJA ARMAR ↓” vidro 210×48; “LIGAR O SOM” vidro 128×44; “Quero a minha →” claro 350×48; “−” claro 48×48; “+” claro 48×48; “−” claro 48×48; “+” claro 48×48; “−” claro 48×48; “+” claro 48×48; “Calcular” claro 89×48; “FECHAR PELO WHATSAPP” cheio 364×52.
+- Alvos de toque menores que 44 px: 2.
+
+### 820 px
+
+- Página: 820 × 8284 px (na foto, a trilha de rolagem vl-track foi encolhida).
+- Tamanhos de letra (11): 13, 14, 16, 18, 22, 28, 36, 64, 89.8, 109, 141.2 px.
+- Famílias: Inter (2021 letras), Anton (105 letras), Fraunces (331 letras). Pesos: Inter 600, Anton 400, Inter 700, Inter 400, Inter 500, Fraunces 400.
+- Espaços (21 medidas): 1, 2, 2.5, 3, 4, 6, 8, 10, 12, 16, 20, 24, 25.5, 26.5, 28, 32, 40, 48, 64, 70, 118 px.
+- Raios (5): 8, 12, 16, 20, 24 px.
+- Seções (respiro topo/base · início do texto): section#topo 10/1454 · x=16; section#como-funciona 64/64 · x=16; section#historia 64/64 · x=16; section#loja 64/64 · x=16; footer#contato 33/32 · x=16.
+- Medida da linha (média de caracteres): div.ed__wrap > header.ed__head > p.ed__lead 67; li.ed-card > div.ed-card__txt > p 44; li.ed-card > div.ed-card__txt > p 46; li.ed-card > div.ed-card__txt > p 45; li.ed-card > div.ed-card__txt > p 43; article.ed__historia > div.ed__texto > p.ed__serif 60; article.ed__historia > div.ed__texto > p 75; article.ed__historia > div.ed__texto > p 74; article.ed__historia > div.ed__texto > p.ed__nota 65; section#loja > div.vl-loja__head > p.vl-loja__lead 61; article.vl-prod > div.vl-prod__info > p 68; article.vl-prod > div.vl-prod__info > p 67.
+- Entrelinha do texto corrido: div.ed__wrap > header.ed__head > p.ed__lead 1.5; li.ed-card > div.ed-card__txt > p 1.5; li.ed-card > div.ed-card__txt > p 1.5; li.ed-card > div.ed-card__txt > p 1.5; li.ed-card > div.ed-card__txt > p 1.5; article.ed__historia > div.ed__texto > p.ed__serif 1.4; article.ed__historia > div.ed__texto > p 1.5; article.ed__historia > div.ed__texto > p 1.5; article.ed__historia > div.ed__texto > p.ed__nota 1.5; section#loja > div.vl-loja__head > p.vl-loja__lead 1.5; article.vl-prod > div.vl-prod__info > p 1.5; article.vl-prod > div.vl-prod__info > p 1.5.
+- Sobretítulos: section#como-funciona > div.vl-film__head > p.vl-film__kicker 13px uppercase → 12px até o título; div.ed__wrap > header.ed__head > p.ed__kicker 14px none → 12px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 8px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 8px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 8px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 8px até o título; article.ed__historia > div.ed__texto > p.ed__kicker 14px none → 12px até o título; section#loja > div.vl-loja__head > p.vl-film__kicker 13px uppercase → 12px até o título.
+- Botões: “QUERO A MINHA” cheio 157×44; “ROLE E VEJA ARMAR ↓” vidro 210×48; “LIGAR O SOM” vidro 128×44; “Quero a minha →” claro 740×48; “−” claro 48×48; “+” claro 48×48; “−” claro 48×48; “+” claro 48×48; “−” claro 48×48; “+” claro 48×48; “Calcular” claro 89×48; “FECHAR PELO WHATSAPP” cheio 754×52.
+
+### 1024 px
+
+- Página: 1024 × 8349 px (na foto, a trilha de rolagem vl-track foi encolhida).
+- Tamanhos de letra (11): 12, 14, 16, 18, 22, 28, 36, 40, 54, 81.9, 153.6 px.
+- Famílias: Inter (2085 letras), Anton (105 letras), Fraunces (331 letras). Pesos: Inter 600, Anton 400, Inter 700, Inter 400, Inter 500, Fraunces 400.
+- Espaços (23 medidas): 1, 2, 4, 6, 8, 10, 10.5, 11, 12, 14, 16, 20, 24, 28, 32, 36, 40, 48, 64, 80, 88, 96, 112 px.
+- Raios (5): 8, 12, 16, 20, 24 px.
+- Seções (respiro topo/base · início do texto): section#topo 16/2004 · x=16; section#como-funciona 112/112 · x=16; section#historia 112/112 · x=16; section#loja 112/112 · x=16; footer#contato 42/41 · x=16.
+- Medida da linha (média de caracteres): section#como-funciona > ul.vl-film__points > li 37; section#como-funciona > ul.vl-film__points > li 30; div.ed__wrap > header.ed__head > p.ed__lead 67; li.ed-card > div.ed-card__txt > p 59; li.ed-card > div.ed-card__txt > p 56; li.ed-card > div.ed-card__txt > p 56; li.ed-card > div.ed-card__txt > p 56; article.ed__historia > div.ed__texto > p 61; article.ed__historia > div.ed__texto > p 61; article.ed__historia > div.ed__texto > p.ed__nota 43; div.ed-azul > ul.ed-azul__lista > li 45; div.ed-azul > ul.ed-azul__lista > li 44; section#loja > div.vl-loja__head > p.vl-loja__lead 61; article.vl-prod > div.vl-prod__info > p 42; article.vl-prod > div.vl-prod__info > p 38.
+- Entrelinha do texto corrido: section#como-funciona > ul.vl-film__points > li 1.5; section#como-funciona > ul.vl-film__points > li 1.5; div.ed__wrap > header.ed__head > p.ed__lead 1.5; li.ed-card > div.ed-card__txt > p 1.5; li.ed-card > div.ed-card__txt > p 1.5; li.ed-card > div.ed-card__txt > p 1.5; li.ed-card > div.ed-card__txt > p 1.5; article.ed__historia > div.ed__texto > p 1.5; article.ed__historia > div.ed__texto > p 1.5; article.ed__historia > div.ed__texto > p.ed__nota 1.5; div.ed-azul > ul.ed-azul__lista > li 1.5; div.ed-azul > ul.ed-azul__lista > li 1.5; section#loja > div.vl-loja__head > p.vl-loja__lead 1.5; article.vl-prod > div.vl-prod__info > p 1.5; article.vl-prod > div.vl-prod__info > p 1.5.
+- Sobretítulos: section#como-funciona > div.vl-film__head > p.vl-film__kicker 12px uppercase → 12px até o título; div.ed__wrap > header.ed__head > p.ed__kicker 14px none → 12px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 8px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 8px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 8px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 8px até o título; article.ed__historia > div.ed__texto > p.ed__kicker 14px none → 12px até o título; section#loja > div.vl-loja__head > p.vl-film__kicker 12px uppercase → 12px até o título.
+- Botões: “QUERO A MINHA” cheio 140×31; “ROLE E VEJA ARMAR ↓” vidro 190×37; “LIGAR O SOM” vidro 121×36; “Quero a minha →” claro 175×42; “−” claro 40×40; “+” claro 40×40; “−” claro 40×40; “+” claro 40×40; “−” claro 40×40; “+” claro 40×40; “Calcular” claro 89×46; “FECHAR PELO WHATSAPP” cheio 330×49.
+
+### 1440 px
+
+- Página: 1440 × 7726 px (na foto, a trilha de rolagem vl-track foi encolhida).
+- Tamanhos de letra (11): 12, 14, 16, 18, 22, 28, 36, 40, 54, 115.2, 216 px.
+- Famílias: Inter (2085 letras), Anton (105 letras), Fraunces (331 letras). Pesos: Inter 600, Anton 400, Inter 700, Inter 400, Inter 500, Fraunces 400.
+- Espaços (26 medidas): 1, 2, 4, 6, 8, 10, 10.5, 11, 12, 14, 16, 20, 24, 28, 32, 34.5, 40, 48, 50.5, 64, 80, 88, 96, 104, 112, 120 px.
+- Raios (5): 8, 12, 16, 20, 24 px.
+- Seções (respiro topo/base · início do texto): section#topo 16/2004 · x=16; section#como-funciona 106/112 · x=120; section#historia 112/112 · x=120; section#loja 106/112 · x=120; footer#contato 42/41 · x=120.
+- Medida da linha (média de caracteres): section#como-funciona > ul.vl-film__points > li 39; section#como-funciona > ul.vl-film__points > li 41; div.ed__wrap > header.ed__head > p.ed__lead 67; li.ed-card > div.ed-card__txt > p 29; li.ed-card > div.ed-card__txt > p 30; li.ed-card > div.ed-card__txt > p 32; li.ed-card > div.ed-card__txt > p 31; article.ed__historia > div.ed__texto > p 75; article.ed__historia > div.ed__texto > p 74; article.ed__historia > div.ed__texto > p.ed__nota 65; div.ed-azul > ul.ed-azul__lista > li 45; div.ed-azul > ul.ed-azul__lista > li 49; section#loja > div.vl-loja__head > p.vl-loja__lead 61; article.vl-prod > div.vl-prod__info > p 68; article.vl-prod > div.vl-prod__info > p 67.
+- Entrelinha do texto corrido: section#como-funciona > ul.vl-film__points > li 1.5; section#como-funciona > ul.vl-film__points > li 1.5; div.ed__wrap > header.ed__head > p.ed__lead 1.5; li.ed-card > div.ed-card__txt > p 1.5; li.ed-card > div.ed-card__txt > p 1.5; li.ed-card > div.ed-card__txt > p 1.5; li.ed-card > div.ed-card__txt > p 1.5; article.ed__historia > div.ed__texto > p 1.5; article.ed__historia > div.ed__texto > p 1.5; article.ed__historia > div.ed__texto > p.ed__nota 1.5; div.ed-azul > ul.ed-azul__lista > li 1.5; div.ed-azul > ul.ed-azul__lista > li 1.5; section#loja > div.vl-loja__head > p.vl-loja__lead 1.5; article.vl-prod > div.vl-prod__info > p 1.5; article.vl-prod > div.vl-prod__info > p 1.5.
+- Sobretítulos: section#como-funciona > div.vl-film__head > p.vl-film__kicker 12px uppercase → 12px até o título; div.ed__wrap > header.ed__head > p.ed__kicker 14px none → 12px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 8px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 8px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 8px até o título; li.ed-card > div.ed-card__txt > span.ed-card__n 14px none → 8px até o título; article.ed__historia > div.ed__texto > p.ed__kicker 14px none → 12px até o título; section#loja > div.vl-loja__head > p.vl-film__kicker 12px uppercase → 12px até o título.
+- Botões: “QUERO A MINHA” cheio 140×31; “ROLE E VEJA ARMAR ↓” vidro 190×37; “LIGAR O SOM” vidro 121×36; “Quero a minha →” claro 175×42; “−” claro 40×40; “+” claro 40×40; “−” claro 40×40; “+” claro 40×40; “−” claro 40×40; “+” claro 40×40; “Calcular” claro 89×46; “FECHAR PELO WHATSAPP” cheio 330×49.
+
+## Achados
+
+Cada achado tem um número (E = erro, A = atenção). Os mesmos números aparecem em `marcado-<largura>.png`.
+
+### 360 px
+
+- **A2** · D06 Famílias de letra · atenção: 3 famílias de letra (Inter, Anton, Fraunces); só se cada uma tiver um papel claro
+- **A1** · D10 Viúvas · atenção · `li.ed-card > div.ed-card__txt > p` “A haste do meio sobe e estica até a ponteira de borracha entrar…”: parágrafo termina com “não volta.” sozinho na última linha (24% da coluna)
+- **A3** · D15 Escala de espaçamento · atenção: 8 medidas de espaço fora da grade de 4 px: 1 (div.vl-prod__info > div.vl-qtd > button (padding-top)); 2 (section#topo > div.vl-hero > div.vl-hero__stage (margin-top)); 3 (div.vl-hero > header.vl-hero__nav > nav.vl-nav-glass (padding-top)); 6 (section#topo > div.vl-hero > ol.vl-steps (padding-left)); 10 (section#topo > div.vl-hero > header.vl-hero__nav (padding-top)); 18 (div.vl-hero > h1.vl-hero__wall > span.l1 (row-gap)); 70 (section#topo > div.vl-hero (padding-top)); 118 (section#topo > div.vl-hero (padding-bottom))
+- **A4** · D18 Sobretítulos · atenção: 2 estilos de sobretítulo acima de h2: section#como-funciona > div.vl-film__head > p.vl-film__kicker (13px, caixa-alta, 12px até o título); div.ed__wrap > header.ed__head > p.ed__kicker (14px, caixa normal, 12px até o título); article.ed__historia > div.ed__texto > p.ed__kicker (14px, caixa normal, 12px até o título); section#loja > div.vl-loja__head > p.vl-film__kicker (13px, caixa-alta, 12px até o título)
+
+### 390 px
+
+- **A1** · D06 Famílias de letra · atenção: 3 famílias de letra (Inter, Anton, Fraunces); só se cada uma tiver um papel claro
+- **A2** · D15 Escala de espaçamento · atenção: 8 medidas de espaço fora da grade de 4 px: 1 (div.vl-prod__info > div.vl-qtd > button (padding-top)); 2 (section#topo > div.vl-hero > div.vl-hero__stage (margin-top)); 3 (div.vl-hero > header.vl-hero__nav > nav.vl-nav-glass (padding-top)); 6 (section#topo > div.vl-hero > ol.vl-steps (padding-left)); 10 (section#topo > div.vl-hero > header.vl-hero__nav (padding-top)); 19.5 (div.vl-hero > h1.vl-hero__wall > span.l1 (row-gap)); 70 (section#topo > div.vl-hero (padding-top)); 118 (section#topo > div.vl-hero (padding-bottom))
+- **A3** · D18 Sobretítulos · atenção: 2 estilos de sobretítulo acima de h2: section#como-funciona > div.vl-film__head > p.vl-film__kicker (13px, caixa-alta, 12px até o título); div.ed__wrap > header.ed__head > p.ed__kicker (14px, caixa normal, 12px até o título); article.ed__historia > div.ed__texto > p.ed__kicker (14px, caixa normal, 12px até o título); section#loja > div.vl-loja__head > p.vl-film__kicker (13px, caixa-alta, 12px até o título)
+
+### 430 px
+
+- **A2** · D06 Famílias de letra · atenção: 3 famílias de letra (Inter, Anton, Fraunces); só se cada uma tiver um papel claro
+- **A1** · D10 Viúvas · atenção · `li.ed-card > div.ed-card__txt > p` “Quando você está na vaga, a trava fica rente ao chão, presa nas…”: parágrafo termina com “por cima.” sozinho na última linha (19% da coluna)
+- **A3** · D15 Escala de espaçamento · atenção: 8 medidas de espaço fora da grade de 4 px: 1 (div.vl-prod__info > div.vl-qtd > button (padding-top)); 2 (section#topo > div.vl-hero > div.vl-hero__stage (margin-top)); 3 (div.vl-hero > header.vl-hero__nav > nav.vl-nav-glass (padding-top)); 6 (section#topo > div.vl-hero > ol.vl-steps (padding-left)); 10 (section#topo > div.vl-hero > header.vl-hero__nav (padding-top)); 21.5 (div.vl-hero > h1.vl-hero__wall > span.l1 (row-gap)); 70 (section#topo > div.vl-hero (padding-top)); 118 (section#topo > div.vl-hero (padding-bottom))
+- **A4** · D18 Sobretítulos · atenção: 2 estilos de sobretítulo acima de h2: section#como-funciona > div.vl-film__head > p.vl-film__kicker (13px, caixa-alta, 12px até o título); div.ed__wrap > header.ed__head > p.ed__kicker (14px, caixa normal, 12px até o título); article.ed__historia > div.ed__texto > p.ed__kicker (14px, caixa normal, 12px até o título); section#loja > div.vl-loja__head > p.vl-film__kicker (13px, caixa-alta, 12px até o título)
+
+### 820 px
+
+- **A2** · D06 Famílias de letra · atenção: 3 famílias de letra (Inter, Anton, Fraunces); só se cada uma tiver um papel claro
+- **A1** · D10 Viúvas · atenção · `li.ed-card > div.ed-card__txt > p` “Quando você está na vaga, a trava fica rente ao chão, presa nas…”: parágrafo termina com “por cima.” sozinho na última linha (20% da coluna)
+- **A3** · D15 Escala de espaçamento · atenção: 10 medidas de espaço fora da grade de 4 px: 1 (div.vl-prod__info > div.vl-qtd > button (padding-top)); 2 (section#topo > div.vl-hero > div.vl-hero__stage (margin-top)); 2.5 (article.vl-prod > div.vl-prod__info > div.vl-qtd (margin-top)); 3 (div.vl-hero > header.vl-hero__nav > nav.vl-nav-glass (padding-top)); 6 (section#topo > div.vl-hero > ol.vl-steps (padding-left)); 10 (section#topo > div.vl-hero > header.vl-hero__nav (padding-top)); 25.5 (div.vl-hero > h1.vl-hero__wall > span.l1 (row-gap)); 26.5 (article.vl-prod > div.vl-prod__info > div.vl-qtd (margin-top)); 70 (section#topo > div.vl-hero (padding-top)); 118 (section#topo > div.vl-hero (padding-bottom))
+- **A4** · D15 Escala de espaçamento · atenção: 21 medidas de espaço diferentes; uma escala usa cerca de 10 (4, 8, 12, 16, 24, 32, 48, 64, 96…)
+- **A5** · D18 Sobretítulos · atenção: 2 estilos de sobretítulo acima de h2: section#como-funciona > div.vl-film__head > p.vl-film__kicker (13px, caixa-alta, 12px até o título); div.ed__wrap > header.ed__head > p.ed__kicker (14px, caixa normal, 12px até o título); article.ed__historia > div.ed__texto > p.ed__kicker (14px, caixa normal, 12px até o título); section#loja > div.vl-loja__head > p.vl-film__kicker (13px, caixa-alta, 12px até o título)
+
+### 1024 px
+
+- **A1** · D01 Medida da linha · atenção · `section#como-funciona > ul.vl-film__points > li` “Arco de aço com faixa refletiva prata e vermelha, que brilha no…”: linha com 37 caracteres em média (máx. 37); o confortável é 40 a 80
+- **A2** · D01 Medida da linha · atenção · `section#como-funciona > ul.vl-film__points > li` “Haste telescópica que estica e encaixa no garfo embaixo da barr…”: linha com 30 caracteres em média (máx. 30); o confortável é 40 a 80
+- **A4** · D01 Medida da linha · atenção · `article.vl-prod > div.vl-prod__info > p` “Cadeado de latão que tranca a haste. R$ 35,00 avulso, ou + R$ 2…”: linha com 38 caracteres em média (máx. 40); o confortável é 40 a 80
+- **A5** · D06 Famílias de letra · atenção: 3 famílias de letra (Inter, Anton, Fraunces); só se cada uma tiver um papel claro
+- **A3** · D10 Viúvas · atenção · `li.ed-card > div.ed-card__txt > p` “Ao sair, puxe o arco pelas dobradiças até ele ficar em pé. A fa…”: parágrafo termina com “quem chegar.” sozinho na última linha (22% da coluna)
+- **A6** · D15 Escala de espaçamento · atenção: 7 medidas de espaço fora da grade de 4 px: 1 (div.vl-prod__info > div.vl-qtd > button (padding-top)); 2 (div.vl-prod__info > ul.vl-faixas > li (row-gap)); 6 (div.vl-prod__info > div.vl-qtd > button (padding-left)); 10 (section#topo > div.vl-hero > a.vl-hero__cta (padding-top)); 10.5 (article.vl-prod > div.vl-prod__info > div.vl-qtd (margin-top)); 11 (section#como-funciona > figure.vl-film__frame > button.vl-film__sound (padding-top)); 14 (footer#contato > p (margin-top))
+- **A7** · D15 Escala de espaçamento · atenção: 23 medidas de espaço diferentes; uma escala usa cerca de 10 (4, 8, 12, 16, 24, 32, 48, 64, 96…)
+- **A8** · D18 Sobretítulos · atenção: 2 estilos de sobretítulo acima de h2: section#como-funciona > div.vl-film__head > p.vl-film__kicker (12px, caixa-alta, 12px até o título); div.ed__wrap > header.ed__head > p.ed__kicker (14px, caixa normal, 12px até o título); article.ed__historia > div.ed__texto > p.ed__kicker (14px, caixa normal, 12px até o título); section#loja > div.vl-loja__head > p.vl-film__kicker (12px, caixa-alta, 12px até o título)
+- **A9** · D27 Hierarquia dos títulos · atenção: h2 aparece em 3 estilos diferentes (Anton 82px, Fraunces 54px, Fraunces 40px): o mesmo nível pede o mesmo estilo
+
+### 1440 px
+
+- **E1** · D01 Medida da linha · **erro** · `li.ed-card > div.ed-card__txt > p` “Quando você está na vaga, a trava fica rente ao chão, presa nas…”: linha com 29 caracteres em média (máx. 31); o confortável é 40 a 80
+- **A1** · D01 Medida da linha · atenção · `section#como-funciona > ul.vl-film__points > li` “Arco de aço com faixa refletiva prata e vermelha, que brilha no…”: linha com 39 caracteres em média (máx. 39); o confortável é 40 a 80
+- **A2** · D01 Medida da linha · atenção · `li.ed-card > div.ed-card__txt > p` “Ao sair, puxe o arco pelas dobradiças até ele ficar em pé. A fa…”: linha com 30 caracteres em média (máx. 33); o confortável é 40 a 80
+- **A3** · D01 Medida da linha · atenção · `li.ed-card > div.ed-card__txt > p` “A haste do meio sobe e estica até a ponteira de borracha entrar…”: linha com 32 caracteres em média (máx. 33); o confortável é 40 a 80
+- **A4** · D01 Medida da linha · atenção · `li.ed-card > div.ed-card__txt > p` “O cadeado passa pelo furo da haste e trava o comprimento dela. …”: linha com 31 caracteres em média (máx. 33); o confortável é 40 a 80
+- **A6** · D06 Famílias de letra · atenção: 3 famílias de letra (Inter, Anton, Fraunces); só se cada uma tiver um papel claro
+- **A5** · D10 Viúvas · atenção · `li.ed-card > div.ed-card__txt > p` “O cadeado passa pelo furo da haste e trava o comprimento dela. …”: parágrafo termina com “a trava.” sozinho na última linha (22% da coluna)
+- **A7** · D15 Escala de espaçamento · atenção: 9 medidas de espaço fora da grade de 4 px: 1 (div.vl-prod__info > div.vl-qtd > button (padding-top)); 2 (div.vl-prod__info > ul.vl-faixas > li (row-gap)); 6 (div.vl-prod__info > div.vl-qtd > button (padding-left)); 10 (section#topo > div.vl-hero > a.vl-hero__cta (padding-top)); 10.5 (article.vl-prod > div.vl-prod__info > div.vl-qtd (margin-top)); 11 (section#como-funciona > figure.vl-film__frame > button.vl-film__sound (padding-top)); 14 (footer#contato > p (margin-top)); 34.5 (article.vl-prod > div.vl-prod__info > div.vl-qtd (margin-top)); 50.5 (div.vl-hero > h1.vl-hero__wall > span.l1 (row-gap))
+- **A8** · D15 Escala de espaçamento · atenção: 26 medidas de espaço diferentes; uma escala usa cerca de 10 (4, 8, 12, 16, 24, 32, 48, 64, 96…)
+- **A10** · D18 Sobretítulos · atenção: 2 estilos de sobretítulo acima de h2: section#como-funciona > div.vl-film__head > p.vl-film__kicker (12px, caixa-alta, 12px até o título); div.ed__wrap > header.ed__head > p.ed__kicker (14px, caixa normal, 12px até o título); article.ed__historia > div.ed__texto > p.ed__kicker (14px, caixa normal, 12px até o título); section#loja > div.vl-loja__head > p.vl-film__kicker (12px, caixa-alta, 12px até o título)
+- **A9** · D19 Alinhamentos e colunas · atenção · `section#topo` “COMO FUNCIONA QUERO A MINHA A SUA VAGA SEMPRE LIVRE TODO DIA DE…”: o conteúdo de section#topo (trilha de rolagem, talvez de propósito) começa em x=16 px; a coluna das outras seções começa em x=120 px
+- **A11** · D27 Hierarquia dos títulos · atenção: h2 aparece em 3 estilos diferentes (Anton 115px, Fraunces 54px, Fraunces 40px): o mesmo nível pede o mesmo estilo

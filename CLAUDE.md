@@ -35,6 +35,26 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 
 - Passada de usabilidade em 30/11/2026: regras, fontes e números em `docs/celular.md`. Antes de mexer no layout do celular, leia esse arquivo e confira em 360, 390 e 430 px de largura (nada pode vazar para o lado; toque ≥ 44 px; texto ≥ 16 px).
 
+## Diagramação
+
+- O agente `diagramador` (`.claude/agents/diagramador.md`) passa o site pelo filtro de diagramação.
+  - A régua dele é `ferramentas/diagramacao/medir.mjs`.
+  - As regras, com a fonte de cada uma, estão em `docs/diagramacao/regras.md`.
+  - Antes de mexer no layout, rode a régua e compare com `docs/diagramacao/medicoes/depois.md`: 1 erro e 36 atenções em 6 larguras, em 01/12/2026.
+- As escalas ficam no `:root` de `site/vaga-lock.css`. Não use tamanho solto: escolha um degrau.
+  - Letra: `--t-rotulo` 12 (13 no celular), `--t-nota` 14, `--t-texto` 16, `--t-lead` 18, `--t-sub` 22, `--t-h3` 28 e `--t-num` 36. Os títulos de vitrine em Anton ficam fora da escala.
+  - Respiro de seção: `--secao`, com 112 px no computador e 64 no celular.
+  - Raios: `--r-p` 8, `--r-m` 12 e `--r-g` 24.
+- O `body` tem entrelinha 1,5. Pílula e botão têm entrelinha própria.
+- O cartão compacto (foto pequena ao lado do título) vale só abaixo de 600 px. De 600 a 1279 px os passos ficam 2 por linha, e de 1280 px para cima, 4.
+- O menu "Como funciona" leva a `#historia`, a seção que tem esse nome. O vídeo continua em `#como-funciona`.
+- Enquanto o Stripe não entra, o botão "Pagamento online" fica desligado e desce para baixo do WhatsApp (CSS `order`). Quando ligar, volta para cima sozinho.
+- Exceções conscientes, que a régua aponta e ficam como estão:
+  - o hero de ponta a ponta;
+  - 3 famílias de letra;
+  - 2 estilos de sobretítulo, o da marca e o editorial;
+  - os 4 passos lado a lado a partir de 1280 px, com linha de cerca de 30 letras.
+
 ## O que falta
 
 - Publicar o servidor da loja (Cloudflare) e cadastrar as chaves do Stripe e do Melhor Envio; depois pôr o endereço em `site/loja/config.js`.
