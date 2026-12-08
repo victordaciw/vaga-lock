@@ -68,7 +68,8 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 
 ## O que falta
 
-- Ligar o domínio: o Victor muda a fonte do Pages para "GitHub Actions", salva o domínio e cria os registros de DNS na Hostinger (`docs/dominio.md`). Depois, marcar "Enforce HTTPS".
+- Ligar o domínio. O DNS na Hostinger já está pronto desde 08/12/2026, mas o vagalock.com.br ainda não foi registrado: está "aguardando configuração" porque falta o CPF ou o CNPJ do titular, que o Victor preenche no hPanel.
+  - Depois do registro, enviar o arquivo `CNAME` com `www.vagalock.com.br` para a raiz do repositório (`docs/dominio.md`).
 - Publicar o servidor da loja (Cloudflare) e cadastrar as chaves do Stripe e do Melhor Envio; depois pôr o endereço em `site/loja/config.js`.
 - Confirmar o CEP de saída no Cambuí e o peso e as medidas reais da caixa (hoje estimados).
 - As fotos que ele tirou (garagem, cadeado, peça armada) nunca chegaram como arquivo, só como imagem no chat.

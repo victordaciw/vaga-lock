@@ -2,6 +2,18 @@
 
 Desde 08/12/2026 o site vai ao ar por uma rotina do GitHub (`.github/workflows/pages.yml`). Ela pega só a pasta `site/` e a coloca na raiz do endereço. O domínio está na conta da Hostinger do Victor.
 
+## Estado em 08/12/2026
+
+- **O domínio ainda não está registrado.** Na conta da Hostinger, o vagalock.com.br aparece como pago, mas está parado em "aguardando configuração" desde 07/10/2026. O registro de um .com.br exige o CPF ou o CNPJ do dono, e a conta não tinha esse cadastro. O nome continua livre.
+  - **Falta:** o Victor concluir o registro no hPanel (Domínios → vagalock.com.br → concluir a configuração), com os dados de titular. Não há nova cobrança.
+- **O DNS já está pronto** na zona da Hostinger. Foi feito pelo conector da Hostinger, em 08/12/2026:
+  - A @ → os quatro IPs do GitHub Pages;
+  - CNAME www → victordaciw.github.io.
+  - Antes era A @ → 2.57.91.91 (a página padrão da Hostinger) e CNAME www → vagalock.com.br.
+  - A Hostinger guardou a versão anterior no snapshot 203079699.
+- **Depois do registro:** enviar o arquivo `CNAME` (com `www.vagalock.com.br`) para a raiz do repositório. Enquanto a fonte do Pages for "branch", é esse arquivo que liga o domínio no GitHub. Antes do registro ele não pode ir, senão o endereço do GitHub passa a levar para um domínio que ainda não abre.
+- A rotina `pages.yml` espera a publicação automática do GitHub e sai por último. Assim o site fica na raiz mesmo sem trocar a fonte para "GitHub Actions".
+
 O endereço principal é **www.vagalock.com.br**, o que está impresso na peça. Quem digitar vagalock.com.br, sem www, cai nele sozinho.
 
 ## 1. No GitHub (uma vez)
