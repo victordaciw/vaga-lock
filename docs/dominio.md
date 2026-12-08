@@ -16,7 +16,9 @@ Desde 08/12/2026 o site vai ao ar por uma rotina do GitHub (`.github/workflows/p
 
 O endereço principal é **www.vagalock.com.br**, o que está impresso na peça. Quem digitar vagalock.com.br, sem www, cai nele sozinho.
 
-## 1. No GitHub (uma vez)
+## 1. No GitHub (opcional desde 08/12/2026)
+
+A rotina já resolve sem estes passos. Eles servem só para deixar a publicação mais limpa, com um caminho em vez de dois.
 
 1. Abra github.com/victordaciw/vaga-lock → **Settings** → **Pages**.
 2. Em *Build and deployment* → *Source*, escolha **GitHub Actions**.

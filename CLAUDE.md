@@ -59,9 +59,10 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 
 - O site vai ao ar por `.github/workflows/pages.yml`.
   - A rotina pega só a pasta `site/` e a coloca na raiz de **www.vagalock.com.br**.
-  - É o GitHub Pages com a fonte "GitHub Actions".
-  - Documentos, vídeos tratados e ferramentas não vão para o domínio.
-- O `index.html` da raiz do repositório só é usado se a fonte voltar a ser "branch".
+  - A fonte do Pages ainda é "Deploy from a branch". Por isso, a cada envio o GitHub também publica a raiz do repositório. A rotina espera essa publicação e sai por último, e é a versão dela que fica no ar.
+  - Se um dia a fonte virar "GitHub Actions", só a rotina publica.
+  - Documentos, vídeos tratados e ferramentas não ficam no domínio.
+- O `index.html` da raiz do repositório só leva para `site/`: é o que aparece se a publicação automática ganhar a corrida.
 - DNS na Hostinger e passo a passo: `docs/dominio.md`.
 - Os links absolutos do site (canonical, imagem de prévia `img/compartilhar.jpg`) usam `https://www.vagalock.com.br/`.
 - O servidor da loja (`worker/wrangler.toml`) aceita pedidos do domínio, com e sem www, e do endereço do GitHub.
