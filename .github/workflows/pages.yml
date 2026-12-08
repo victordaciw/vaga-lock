@@ -13,6 +13,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read
 
 concurrency:
   group: pages
@@ -38,5 +39,21 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _publicado
+      # Enquanto a fonte do Pages for "Deploy from a branch", o GitHub também publica a raiz do
+      # repositório a cada envio. Esperar essa publicação terminar garante que a versão que fica
+      # no ar é esta (o site na raiz do domínio). Com a fonte "GitHub Actions", ela não existe e o passo segue.
+      - name: Espera a publicação automática do GitHub (esta sai por último)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 72); do
+            st=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&per_page=20" --jq '[.workflow_runs[] | select(.name == "pages build and deployment") | .status] | join(" ")' || true)
+            if [ -z "$st" ]; then
+              if [ "$i" -ge 6 ]; then echo "sem publicação automática; segue"; break; fi
+            elif ! echo "$st" | grep -qE "queued|in_progress|waiting|requested|pending"; then
+              echo "publicação automática terminou ($st); segue"; break
+            fi
+            sleep 5
+          done
       - id: deploy
         uses: actions/deploy-pages@v4
