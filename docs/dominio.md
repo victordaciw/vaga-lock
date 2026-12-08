@@ -2,16 +2,21 @@
 
 Desde 08/12/2026 o site vai ao ar por uma rotina do GitHub (`.github/workflows/pages.yml`). Ela pega só a pasta `site/` e a coloca na raiz do endereço. O domínio está na conta da Hostinger do Victor.
 
-## Estado em 08/12/2026
+## Estado: no ar desde 08/12/2026
 
-- **O domínio ainda não está registrado.** Na conta da Hostinger, o vagalock.com.br aparece como pago, mas está parado em "aguardando configuração" desde 07/10/2026. O registro de um .com.br exige o CPF ou o CNPJ do dono, e a conta não tinha esse cadastro. O nome continua livre.
-  - **Falta:** o Victor concluir o registro no hPanel (Domínios → vagalock.com.br → concluir a configuração), com os dados de titular. Não há nova cobrança.
-- **O DNS já está pronto** na zona da Hostinger. Foi feito pelo conector da Hostinger, em 08/12/2026:
+- **Registro:** o vagalock.com.br foi registrado em 08/12/2026, às 18h26 de Brasília, em nome do Victor.
+  - Vale até **08/12/2027**. Confira na Hostinger se a renovação automática está ligada.
+  - Ficou de 07/10 a 08/12/2026 parado em "aguardando configuração", porque faltavam o CPF e os dados do titular.
+- **DNS:** fica na zona da Hostinger (servidores `aurora.dns-parking.com` e `nebula.dns-parking.com`). Foi feito pelo conector da Hostinger e estava propagado no mundo todo no mesmo dia:
   - A @ → os quatro IPs do GitHub Pages;
   - CNAME www → victordaciw.github.io.
-  - Antes era A @ → 2.57.91.91 (a página padrão da Hostinger) e CNAME www → vagalock.com.br.
-  - A Hostinger guardou a versão anterior no snapshot 203079699.
-- **Depois do registro:** enviar o arquivo `CNAME` (com `www.vagalock.com.br`) para a raiz do repositório. Enquanto a fonte do Pages for "branch", é esse arquivo que liga o domínio no GitHub. Antes do registro ele não pode ir, senão o endereço do GitHub passa a levar para um domínio que ainda não abre.
+  - Antes era A @ → 2.57.91.91 (a página padrão da Hostinger) e CNAME www → vagalock.com.br. A Hostinger guardou essa versão no snapshot 203079699.
+- **GitHub:** o arquivo `CNAME` na raiz do repositório, com `www.vagalock.com.br`, liga o domínio. Isso vale enquanto a fonte do Pages for "branch".
+- **O que responde, conferido em 08/12/2026:**
+  - `https://www.vagalock.com.br/` abre o site;
+  - `vagalock.com.br`, sem www, leva para ele com redirecionamento 301;
+  - o endereço antigo `/site/` leva para a raiz.
+  - Prints do celular e do computador estão em `previas/dominio-no-ar.jpg`.
 - A rotina `pages.yml` espera a publicação automática do GitHub e sai por último. Assim o site fica na raiz mesmo sem trocar a fonte para "GitHub Actions".
 
 O endereço principal é **www.vagalock.com.br**, o que está impresso na peça. Quem digitar vagalock.com.br, sem www, cai nele sozinho.
@@ -25,7 +30,7 @@ A rotina já resolve sem estes passos. Eles servem só para deixar a publicaçã
 3. Na aba **Actions**, abra **Publicar o site** e clique em **Run workflow**. Daqui em diante, todo envio para a `main` publica sozinho.
 4. Volte em **Settings** → **Pages** → *Custom domain*, escreva `www.vagalock.com.br` e clique em **Save**.
 
-## 2. Na Hostinger (registros de DNS)
+## 2. Na Hostinger (registros de DNS, feitos em 08/12/2026)
 
 hPanel → **Domínios** → vagalock.com.br → **DNS / Nameservers**.
 
