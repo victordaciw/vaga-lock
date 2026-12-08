@@ -1,10 +1,11 @@
 # Vaga Lock
 
-Site da Vaga Lock, a trava de vaga em aço (www.vagalock.com.br). Repositório público. Guia para o Claude em [`CLAUDE.md`](CLAUDE.md).
+Site da Vaga Lock, a trava de vaga em aço: **www.vagalock.com.br**. Os passos para ligar o domínio estão em [`docs/dominio.md`](docs/dominio.md). Repositório público. Guia para o Claude em [`CLAUDE.md`](CLAUDE.md).
 
 | Pasta | O que tem |
 |---|---|
-| `site/` | O site. Abra o `index.html` por um servidor local (`python3 -m http.server` dentro de `site/`). |
+| `site/` | O site. Abra o `index.html` por um servidor local (`python3 -m http.server` dentro de `site/`). É só esta pasta que vai ao ar no domínio. |
+| `.github/workflows/` | `pages.yml`, que publica a pasta `site/` no GitHub Pages a cada envio para a `main`. |
 | `logo/` | O logo em SVG e PNG: horizontal, sobre vermelho, branco, empilhado e só o ícone. |
 | `docs/` | `vaga-lock-a-peca.md`: o que é a peça e como ela funciona. `celular.md`: a passada de usabilidade no celular. `diagramacao/`: o agente diagramador, as regras com fontes, o registro da pesquisa e o antes e depois do site. |
 | `.claude/agents/` | `diagramador.md`, o agente que confere a diagramação de qualquer site. Para instalar no seu Mac: `sh ferramentas/diagramacao/instalar.sh`. |

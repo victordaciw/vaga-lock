@@ -1,0 +1,42 @@
+# Publica o site da Vaga Lock no GitHub Pages, com a pasta site/ na raiz do endereço
+# (www.vagalock.com.br/ abre o site direto, sem "/site/"). Só a pasta do site vai ao ar:
+# documentos, vídeos tratados e ferramentas do repositório não ficam no domínio.
+# Roda a cada push na main e pelo botão "Run workflow" na aba Actions.
+name: Publicar o site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Monta a pasta publicada
+        run: |
+          mkdir -p _publicado
+          cp -R site/. _publicado/
+          touch _publicado/.nojekyll
+          # o endereço antigo (/site/) continua funcionando: leva para a raiz
+          mkdir -p _publicado/site
+          printf '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Vaga Lock</title><meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="https://www.vagalock.com.br/"><a href="../">Abrir o site da Vaga Lock</a></html>\n' > _publicado/site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _publicado
+      - id: deploy
+        uses: actions/deploy-pages@v4

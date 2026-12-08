@@ -7,7 +7,7 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 ## Regras
 
 - O repositório é **público** (decisão do Victor em 29/11/2026). Não suba aqui senha, chave, dado de cliente nem endereço.
-- O site www.vagalock.com.br, impresso na peça, não respondia em 29/11/2026. Medidas, preço, instalação, garantia e contatos estão "a confirmar" no documento. Não invente esses dados.
+- O domínio vagalock.com.br, impresso na peça, está na conta da Hostinger do Victor (confirmado em 08/12/2026) e passa a apontar para este site. O site antigo da peça nunca respondeu. Por isso medidas, preço, instalação, garantia e contatos continuam "a confirmar" no documento. Não invente esses dados.
 - O fundo do site é **branco**. Em 29/11 o Victor testou um fundo animado vermelho (ShaderGradient) e não gostou.
 - O logo foi feito à mão em SVG (`logo/`), com a fonte Anton convertida em curvas. O ícone é a própria peça.
 - A terceira linha do hero era "PRA VOCÊ"; virou "TODO DIA" porque o acento do Ê batia no "LIVRE" de cima.
@@ -55,8 +55,20 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
   - 2 estilos de sobretítulo, o da marca e o editorial;
   - os 4 passos lado a lado a partir de 1280 px, com linha de cerca de 30 letras.
 
+## Domínio e publicação
+
+- O site vai ao ar por `.github/workflows/pages.yml`.
+  - A rotina pega só a pasta `site/` e a coloca na raiz de **www.vagalock.com.br**.
+  - É o GitHub Pages com a fonte "GitHub Actions".
+  - Documentos, vídeos tratados e ferramentas não vão para o domínio.
+- O `index.html` da raiz do repositório só é usado se a fonte voltar a ser "branch".
+- DNS na Hostinger e passo a passo: `docs/dominio.md`.
+- Os links absolutos do site (canonical, imagem de prévia `img/compartilhar.jpg`) usam `https://www.vagalock.com.br/`.
+- O servidor da loja (`worker/wrangler.toml`) aceita pedidos do domínio, com e sem www, e do endereço do GitHub.
+
 ## O que falta
 
+- Ligar o domínio: o Victor muda a fonte do Pages para "GitHub Actions", salva o domínio e cria os registros de DNS na Hostinger (`docs/dominio.md`). Depois, marcar "Enforce HTTPS".
 - Publicar o servidor da loja (Cloudflare) e cadastrar as chaves do Stripe e do Melhor Envio; depois pôr o endereço em `site/loja/config.js`.
 - Confirmar o CEP de saída no Cambuí e o peso e as medidas reais da caixa (hoje estimados).
 - As fotos que ele tirou (garagem, cadeado, peça armada) nunca chegaram como arquivo, só como imagem no chat.

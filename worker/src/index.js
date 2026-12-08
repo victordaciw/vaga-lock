@@ -63,7 +63,7 @@ async function checkout(env, body) {
   }
 
   const p = new URLSearchParams();
-  const site = env.SITE_URL || "https://victordaciw.github.io/vaga-lock/site/";
+  const site = env.SITE_URL || "https://www.vagalock.com.br/";
   p.set("mode", "payment");
   p.set("locale", "pt-BR");
   p.set("success_url", `${site}?pedido=ok#loja`);
