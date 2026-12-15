@@ -10,6 +10,7 @@ Site da Vaga Lock, a trava de vaga em aço: **www.vagalock.com.br**. Os passos p
 | `docs/` | `vaga-lock-a-peca.md`: o que é a peça e como ela funciona. `celular.md`: a passada de usabilidade no celular. `diagramacao/`: o agente diagramador, as regras com fontes, o registro da pesquisa e o antes e depois do site. |
 | `.claude/agents/` | `diagramador.md`, o agente que confere a diagramação de qualquer site. Para instalar no seu Mac: `sh ferramentas/diagramacao/instalar.sh`. |
 | `ferramentas/` | `diagramacao/medir.mjs`, a régua do diagramador (Playwright). |
+| `guardado/` | A loja (preços, cadeado, instalação, carrinho e WhatsApp) tirada do ar em 15/12/2026, com o passo a passo para voltar. |
 | `previas/` | Vídeo e print do hero, e as comparações de antes e depois (celular e diagramação), para mostrar sem abrir o site. |
 | `tratado/` | Os 18 vídeos tratados (MP4) e 81 quadros em foto. |
 

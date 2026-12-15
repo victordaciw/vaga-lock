@@ -29,7 +29,16 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 - `#historia` (Como funciona + A história): estilo editorial do guia "General Intelligence Company" que o Victor mandou em 30/11 (tokens em `.ed` no CSS). As fontes exclusivas do guia (ppmondwest, af) foram trocadas pelas substitutas que o próprio guia indica: Fraunces e Inter.
 - A história do "Marcelo, vaga 6" é **ficção** pedida pelo Victor e está marcada no site como personagem. Não transformar em depoimento real.
 - O plano 5 do Higgsfield escreve ".com.jr" na barra: não usar quadros dele onde o texto aparece.
-- `#loja`: preços em `site/loja/precos.js` (fonte única, usada também pelo servidor em `worker/`). Frete grátis: `site/loja/regiao.js`. Sem `API` em `site/loja/config.js`, o pedido fecha no WhatsApp.
+- **A loja está fora do ar desde 15/12/2026**, a pedido do Victor. Ele vai vender as primeiras peças por conta própria e ainda não tem CNPJ nem o WhatsApp da empresa.
+  - O site não mostra preço, montagem, cadeado, carrinho nem WhatsApp, nem no celular nem no computador.
+  - O menu tem só "Como funciona", o bloco azul ficou sem botão e o rodapé mostra só "Campinas-SP".
+  - O trecho tirado e o passo a passo para voltar estão em `guardado/loja.html`.
+  - `pages.yml` não publica `site/loja/` (a linha `rm -rf _publicado/loja`).
+  - Não ponha a loja de volta sem o Victor pedir.
+- Quando a loja voltar:
+  - preços em `site/loja/precos.js` (fonte única, usada também pelo servidor em `worker/`);
+  - frete grátis em `site/loja/regiao.js`;
+  - sem `API` em `site/loja/config.js`, o pedido fecha no WhatsApp.
 
 ## Celular
 
@@ -69,6 +78,8 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 - O servidor da loja (`worker/wrangler.toml`) aceita pedidos do domínio, com e sem www, e do endereço do GitHub.
 
 ## O que falta
+
+- Voltar com a loja quando o Victor tiver o CNPJ e o WhatsApp da empresa (`guardado/loja.html`).
 
 - Opcional: marcar "Enforce HTTPS" em Settings → Pages. O site já manda para https sozinho.
 - Publicar o servidor da loja (Cloudflare) e cadastrar as chaves do Stripe e do Melhor Envio; depois pôr o endereço em `site/loja/config.js`.

@@ -31,6 +31,9 @@ jobs:
         run: |
           mkdir -p _publicado
           cp -R site/. _publicado/
+          # loja oculta desde 15/12/2026 (sem CNPJ ainda): os arquivos ficam no repositório, mas não vão ao ar.
+          # Para voltar com a loja, veja guardado/loja.html e apague a linha abaixo.
+          rm -rf _publicado/loja
           touch _publicado/.nojekyll
           # o endereço antigo (/site/) continua funcionando: leva para a raiz
           mkdir -p _publicado/site
