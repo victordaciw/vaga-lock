@@ -29,12 +29,18 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 - `#historia` (Como funciona + A história): estilo editorial do guia "General Intelligence Company" que o Victor mandou em 30/11 (tokens em `.ed` no CSS). As fontes exclusivas do guia (ppmondwest, af) foram trocadas pelas substitutas que o próprio guia indica: Fraunces e Inter.
 - A história do "Marcelo, vaga 6" é **ficção** pedida pelo Victor e está marcada no site como personagem. Não transformar em depoimento real.
 - O plano 5 do Higgsfield escreve ".com.jr" na barra: não usar quadros dele onde o texto aparece.
-- **A loja está fora do ar desde 15/12/2026**, a pedido do Victor. Ele vai vender as primeiras peças por conta própria e ainda não tem CNPJ nem o WhatsApp da empresa.
-  - O site não mostra preço, montagem, cadeado, carrinho nem WhatsApp, nem no celular nem no computador.
-  - O menu tem só "Como funciona", o bloco azul ficou sem botão e o rodapé mostra só "Campinas-SP".
+- **A loja está fora do ar desde 15/12/2026**, a pedido do Victor. Ele vai vender as primeiras peças por conta própria e ainda não tem CNPJ.
+  - O site não mostra preço, montagem, cadeado nem carrinho, nem no celular nem no computador.
   - O trecho tirado e o passo a passo para voltar estão em `guardado/loja.html`.
   - `pages.yml` não publica `site/loja/` (a linha `rm -rf _publicado/loja`).
   - Não ponha a loja de volta sem o Victor pedir.
+- **Solicitação e WhatsApp (desde 17/12/2026).** No lugar da loja, o site pede contato.
+  - O WhatsApp da Vaga Lock é (19) 98603-9773: botão verde flutuante em todas as telas, link no rodapé e atalho no formulário.
+  - "Quero a minha" (menu e bloco azul) leva ao formulário `#solicitar`: nome, WhatsApp, cidade, quantas vagas e mensagem.
+  - As respostas vão por e-mail pelo FormSubmit (formsubmit.co: grátis, sem servidor nosso), para o e-mail que o Victor passou em 17/12.
+  - O Victor pediu que o envio fosse secreto. Por isso o e-mail não aparece na página e não deve ser escrito em lugar nenhum deste repositório: ele fica só em `site/solicitar.js`, em base64. Como o repositório é público, quem ler o código consegue decodificar. Para tirá-lo de vez, troque-o pelo código que o FormSubmit manda no e-mail de ativação.
+  - Na primeira solicitação, o FormSubmit manda um e-mail de ativação para esse endereço, e alguém precisa clicar em "Activate Form". Até lá, e sempre que o envio falhar, a pessoa vê um botão com a solicitação pronta para mandar pelo WhatsApp.
+  - Enquanto a pessoa digita no formulário, o botão flutuante sai da frente.
 - Quando a loja voltar:
   - preços em `site/loja/precos.js` (fonte única, usada também pelo servidor em `worker/`);
   - frete grátis em `site/loja/regiao.js`;
@@ -49,7 +55,8 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 - O agente `diagramador` (`.claude/agents/diagramador.md`) passa o site pelo filtro de diagramação.
   - A régua dele é `ferramentas/diagramacao/medir.mjs`.
   - As regras, com a fonte de cada uma, estão em `docs/diagramacao/regras.md`.
-  - Antes de mexer no layout, rode a régua e compare com `docs/diagramacao/medicoes/depois.md`: 1 erro e 36 atenções em 6 larguras, em 01/12/2026.
+  - Antes de mexer no layout, rode a régua e compare com `docs/diagramacao/medicoes/atual.md`: 1 erro e 32 atenções em 6 larguras, em 17/12/2026, já com o formulário. A medição de 01/12 (1 erro e 36 atenções) está em `depois.md`.
+  - A régua não conta como seção o que é `position: fixed`, como o botão do WhatsApp.
 - As escalas ficam no `:root` de `site/vaga-lock.css`. Não use tamanho solto: escolha um degrau.
   - Letra: `--t-rotulo` 12 (13 no celular), `--t-nota` 14, `--t-texto` 16, `--t-lead` 18, `--t-sub` 22, `--t-h3` 28 e `--t-num` 36. Os títulos de vitrine em Anton ficam fora da escala.
   - Respiro de seção: `--secao`, com 112 px no computador e 64 no celular.
@@ -79,7 +86,8 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 
 ## O que falta
 
-- Voltar com a loja quando o Victor tiver o CNPJ e o WhatsApp da empresa (`guardado/loja.html`).
+- Ativar o formulário: na primeira solicitação, clicar em "Activate Form" no e-mail que o FormSubmit manda. Depois, se o Victor quiser, trocar o e-mail em `site/solicitar.js` pelo código que vem nesse e-mail.
+- Voltar com a loja quando o Victor tiver o CNPJ (`guardado/loja.html`). O WhatsApp da empresa já existe: (19) 98603-9773.
 
 - Opcional: marcar "Enforce HTTPS" em Settings → Pages. O site já manda para https sozinho.
 - Publicar o servidor da loja (Cloudflare) e cadastrar as chaves do Stripe e do Melhor Envio; depois pôr o endereço em `site/loja/config.js`.

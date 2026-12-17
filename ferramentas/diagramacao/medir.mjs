@@ -96,7 +96,8 @@ function analisar(cfg) {
   /* ---------- seções de topo ---------- */
   const topo = [...document.body.children]
     .flatMap((e) => (e.tagName === "MAIN" ? [...e.children] : [e]))
-    .filter((e) => !/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|LINK|META)$/.test(e.tagName) && visivel(e) && e.getBoundingClientRect().height > 40);
+    // botão flutuante, aviso de cookies e afins (position: fixed) não são seções da página
+    .filter((e) => !/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|LINK|META)$/.test(e.tagName) && visivel(e) && getComputedStyle(e).position !== "fixed" && e.getBoundingClientRect().height > 40);
   const secaoDe = (el) => topo.find((s) => s === el || s.contains(el)) || null;
   const secaoNome = (el) => { const s = secaoDe(el); return s ? nome(s) : "(fora das seções)"; };
 

@@ -33,7 +33,7 @@ export const CONFIG = {
     caixaPeca: { pesoKg: 6, cm: [80, 15, 10] },
     caixaCadeado: { pesoKg: 0.3, cm: [10, 8, 4] },
   },
-  whatsapp: "5519993658292",
+  whatsapp: "5519986039773", // WhatsApp da Vaga Lock desde 17/12/2026
 };
 
 const r2 = (n) => Math.round(n * 100) / 100;

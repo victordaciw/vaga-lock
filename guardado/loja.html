@@ -4,15 +4,20 @@
   Motivo: ele vai vender as primeiras peças por conta própria e ainda não tem CNPJ nem o
   WhatsApp da empresa. Até lá, o site não mostra preço, montagem, cadeado, carrinho nem WhatsApp.
 
+  17/12/2026: no lugar da loja, o site ganhou o formulário de solicitação (#solicitar, site/solicitar.js)
+  e o WhatsApp da Vaga Lock, (19) 98603-9773 (botão verde flutuante, rodapé e atalho no formulário).
+  O menu (item A) e o botão do bloco azul (item B) já voltaram, mas levam a #solicitar.
+  O número antigo, (19) 99365-8292, saiu de tudo; site/loja/precos.js já está com o novo.
+
   Para voltar com a loja, em site/index.html:
-  1. No menu do topo, troque
-       <a href="#historia" class="is-cta">Como funciona</a>
-     pelas duas linhas do item A abaixo.
-  2. No bloco azul (.ed-azul), logo depois do </ul>, ponha de volta o botão do item B.
-  3. Entre o fim da seção #historia e o <footer>, cole a seção inteira do item C.
-  4. No rodapé, troque <p>Campinas-SP</p> pela linha do item D (o número do WhatsApp).
-  5. Depois de <script type="module" src="vaga-lock-3d.js"></script>, ponha de volta o item E.
-  6. Em .github/workflows/pages.yml, apague a linha "rm -rf _publicado/loja".
+  1. No menu do topo e no botão do bloco azul (.ed-azul), troque href="#solicitar" por href="#loja"
+     (ou deixe os dois no formulário e ponha um link para a loja: decidir com o Victor).
+  2. Entre o fim da seção #historia e a seção #solicitar, cole a seção inteira do item C.
+  3. O rodapé já tem o WhatsApp (item D, com o número novo): não precisa mexer.
+  4. Depois de <script type="module" src="vaga-lock-3d.js"></script>, ponha de volta o item E.
+  5. Em .github/workflows/pages.yml, apague a linha "rm -rf _publicado/loja".
+  6. A barra fixa da loja no celular (.vl-barra) ocupa a largura toda embaixo, onde fica o botão verde
+     do WhatsApp (.vl-whats): quando a barra aparecer, suba o botão ou esconda-o.
   Os preços, o frete e o WhatsApp continuam em site/loja/ (precos.js, regiao.js, config.js, loja.js).
 -->
 
@@ -91,8 +96,8 @@
   </div>
 </section>
 
-<!-- D · rodapé com o WhatsApp -->
-  <p>Campinas-SP · <a href="https://wa.me/5519993658292" target="_blank" rel="noopener">(19) 99365-8292</a></p>
+<!-- D · rodapé com o WhatsApp (já está no ar desde 17/12/2026, com o número novo) -->
+  <p>Campinas-SP · <a href="https://wa.me/5519986039773" target="_blank" rel="noopener">(19) 98603-9773</a></p>
 
 <!-- E · o script da loja -->
 <script type="module" src="loja/loja.js"></script>

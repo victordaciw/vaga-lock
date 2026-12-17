@@ -238,7 +238,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .vl-zap{color:#fff;background:#128541;box-shadow:0 10px 24px rgba(18,133,65,.28)}
 .vl-cart__aviso{order:2;margin:12px 0 0;font-size:var(--t-nota);color:var(--vl-red);min-height:1em}
 /* rodapé na mesma coluna de 1200 px do resto do site */
-.vl-rodape{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:32px max(16px,calc((100% - 1200px) / 2));background:#fff;border-top:1px solid #eee;font-size:var(--t-nota);color:var(--vl-mute)}
+/* à direita, folga para o botão flutuante do WhatsApp não cobrir o telefone no fim da página */
+.vl-rodape{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:32px max(100px,calc((100% - 1200px) / 2)) 32px max(16px,calc((100% - 1200px) / 2));background:#fff;border-top:1px solid #eee;font-size:var(--t-nota);color:var(--vl-mute)}
 .vl-rodape a{color:var(--vl-ink);font-weight:600}
 @media (max-width:980px){.vl-loja__grid{grid-template-columns:minmax(0,1fr)}.vl-cart{position:static}}
 @media (max-width:560px){.vl-prod{grid-template-columns:1fr}.vl-prod img{width:100%;height:220px}.vl-faixas{grid-template-columns:1fr 1fr 1fr}}
@@ -292,6 +293,70 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (max-width:1279px){.ed__passos{grid-template-columns:1fr 1fr}.vl-film__points li{padding:16px}}
 @media (max-width:980px){.ed__historia{grid-template-columns:1fr}.ed__fig{position:static}.ed-azul{grid-template-columns:1fr;padding:48px 28px}.ed-btn--claro{grid-column:auto}}
 @media (max-width:560px){.ed__passos{grid-template-columns:1fr}}
+
+/* =====================================================================
+   Solicitação (#solicitar) e botão flutuante do WhatsApp (17/12/2026)
+   · rótulo em cima do campo; campo com 16 px e 48 px de altura (V05, D13)
+   · borda do campo e ícone do botão com 3:1 contra o branco (WCAG 2.2 1.4.11)
+   · o botão flutuante fica com folga da borda e não tampa o que se clica (V06)
+   ===================================================================== */
+.vl-sol{background:var(--vl-paper);padding:var(--secao) 16px}
+.vl-sol__wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:start}
+/* o Ç do "PEÇA" desce abaixo da linha do título: a abertura fica mais longe */
+.vl-sol__lead{margin:clamp(24px,2.5vw,36px) 0 0;max-width:460px;font-size:var(--t-lead);line-height:1.5;color:#4a4e55}
+.vl-sol__alt{margin:16px 0 0;font-size:var(--t-texto);line-height:1.5;color:#4a4e55}
+.vl-sol__alt a{color:var(--vl-ink);font-weight:600;text-decoration:underline;text-decoration-color:#1a9f50;text-decoration-thickness:2px;text-underline-offset:4px}
+.vl-sol__form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;padding:32px;border-radius:var(--r-g);background:#fff;
+  border:1px solid rgba(20,20,20,.05);box-shadow:0 24px 60px -20px rgba(142,7,16,.18)}
+.vl-campo{display:flex;flex-direction:column;gap:8px;min-width:0;margin:0;padding:0;border:0}
+fieldset.vl-campo{display:block}
+.vl-campo--largo{grid-column:1/-1}
+.vl-campo>label,.vl-campo>legend{padding:0;font-size:var(--t-rotulo);line-height:1.3;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--vl-ink)}
+.vl-campo>legend{float:left;width:100%;margin:0 0 8px}
+.vl-campo small{font-size:inherit;font-weight:500;letter-spacing:.02em;text-transform:none;color:#5c5f66}
+.vl-campo input,.vl-campo textarea{width:100%;min-height:48px;padding:12px 16px;border-radius:var(--r-m);border:1px solid #8f9196;background:#fff;
+  font:500 16px/1.4 "Inter",sans-serif;color:var(--vl-ink);transition:border-color .15s,box-shadow .15s}
+.vl-campo textarea{min-height:104px;resize:vertical}
+.vl-campo input::placeholder,.vl-campo textarea::placeholder{color:#8a8d93;opacity:1}
+.vl-campo input:hover,.vl-campo textarea:hover{border-color:var(--vl-ink)}
+.vl-campo input:focus,.vl-campo textarea:focus{outline:none;border-color:var(--vl-ink);box-shadow:0 0 0 3px var(--vl-yellow)}
+.vl-campo [aria-invalid="true"]{border-color:var(--vl-red);box-shadow:0 0 0 1px var(--vl-red)}
+/* quantas vagas: 4 botões de escolha (um toque, em vez de abrir uma lista) */
+.vl-chips{clear:both;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.vl-chips label{position:relative;display:block;cursor:pointer}
+.vl-chips input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.vl-chips span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 12px;border-radius:var(--r-m);border:1px solid #8f9196;
+  background:#fff;font:600 var(--t-nota)/1.25 "Inter",sans-serif;text-align:center;color:var(--vl-ink);transition:background .15s,border-color .15s,color .15s}
+.vl-chips label:hover span{border-color:var(--vl-ink)}
+.vl-chips input:checked+span{color:#fff;border-color:transparent;background:var(--vl-metal);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 16px rgba(215,20,29,.28)}
+.vl-chips input:focus-visible+span{outline:3px solid var(--vl-yellow);outline-offset:2px}
+/* isca para robô: escondida, como o próprio FormSubmit recomenda */
+.vl-mel{display:none}
+.vl-sol__enviar{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:16px;border:0;border-radius:999px;
+  color:#fff;background:var(--vl-metal);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(215,20,29,.35);
+  font:700 var(--t-nota)/1 "Inter",sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.vl-sol__enviar:hover{filter:brightness(1.06)}
+.vl-sol__enviar:disabled{opacity:.6;cursor:wait}
+.vl-sol__status{grid-column:1/-1;margin:0;font-size:var(--t-texto);line-height:1.5}
+.vl-sol__status:empty{display:none}
+.vl-sol__status.is-ok,.vl-sol__status.is-erro{padding:12px 16px;border-radius:var(--r-m)}
+.vl-sol__status.is-ok{background:#e8f6ee;color:#0d5a2c}
+.vl-sol__status.is-erro{background:#fdeceb;color:#8e0710}
+.vl-sol__status a{display:flex;align-items:center;justify-content:center;width:max-content;max-width:100%;min-height:44px;margin-top:12px;padding:0 20px;
+  border-radius:999px;background:#128541;color:#fff;font-weight:700;text-decoration:none}
+.vl-sol__nota{grid-column:1/-1;margin:-8px 0 0;font-size:var(--t-nota);line-height:1.45;color:#5c5f66}
+@media (max-width:980px){.vl-sol__wrap{grid-template-columns:minmax(0,1fr);gap:32px}}
+
+/* botão flutuante do WhatsApp */
+.vl-whats{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;
+  display:grid;place-items:center;width:60px;height:60px;border-radius:50%;color:#fff;background:#1a9f50;text-decoration:none;
+  box-shadow:0 10px 28px rgba(26,159,80,.38),0 2px 6px rgba(20,20,20,.18);transition:transform .2s,box-shadow .2s}
+.vl-whats svg{width:32px;height:32px;display:block}
+.vl-whats:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(26,159,80,.45),0 2px 6px rgba(20,20,20,.18)}
+.vl-whats:active{transform:scale(.95)}
+.vl-whats:focus-visible{outline:3px solid var(--vl-yellow);outline-offset:3px;border-radius:50%}
+body:has(.vl-sol__form :focus) .vl-whats{opacity:0;transform:scale(.8);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.vl-whats{transition:none}.vl-whats:hover{transform:none}}
 
 
 /* ---------- barra fixa da loja (só no celular) ---------- */
@@ -410,14 +475,24 @@ button,input,select,textarea{font:inherit;color:inherit}
   .vl-barra__btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;color:#fff;text-decoration:none;
     font:700 var(--t-nota) "Inter",sans-serif;letter-spacing:.05em;text-transform:uppercase;background:var(--vl-metal);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px rgba(215,20,29,.3)}
 
+  /* ---- solicitação ---- */
+  .vl-sol__lead{margin-top:20px}
+  .vl-sol__nota{font-size:var(--t-texto)}
+  .vl-sol__form{grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 16px;border-radius:20px}
+  .vl-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vl-chips span{font-size:var(--t-texto)}
+  .vl-sol__alt a{display:inline-flex;align-items:center;min-height:44px}
+  .vl-whats{width:52px;height:52px;right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom))}
+  .vl-whats svg{width:28px;height:28px}
+
   /* ---- rodapé ---- */
   /* rodapé alinhado à esquerda, como todo o resto da página (antes centralizado) */
-  .vl-rodape{flex-direction:column;align-items:flex-start;text-align:left;gap:8px;padding:32px 16px calc(32px + env(safe-area-inset-bottom))}
+  .vl-rodape{flex-direction:column;align-items:flex-start;text-align:left;gap:8px;padding:32px 80px calc(32px + env(safe-area-inset-bottom)) 16px}
   .vl-rodape p{margin:0}
   .vl-rodape a{display:inline-flex;align-items:center;min-height:44px}
 
   /* resposta ao toque (feedback em menos de 0,1 s) */
-  .vl-qtd button:active,.vl-pagar:active,.vl-zap:active,.vl-barra__btn:active,.vl-nav-glass a:active,.vl-frete__btn:active,.ed-btn:active{transform:scale(.97)}
+  .vl-qtd button:active,.vl-pagar:active,.vl-zap:active,.vl-barra__btn:active,.vl-nav-glass a:active,.vl-frete__btn:active,.ed-btn:active,.vl-sol__enviar:active{transform:scale(.97)}
   .vl-hero__cta:active{transform:translateX(-50%) scale(.97)}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.vl-barra{transition:none}}

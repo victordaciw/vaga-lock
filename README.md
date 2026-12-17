@@ -10,7 +10,7 @@ Site da Vaga Lock, a trava de vaga em aço: **www.vagalock.com.br**. Os passos p
 | `docs/` | `vaga-lock-a-peca.md`: o que é a peça e como ela funciona. `celular.md`: a passada de usabilidade no celular. `diagramacao/`: o agente diagramador, as regras com fontes, o registro da pesquisa e o antes e depois do site. |
 | `.claude/agents/` | `diagramador.md`, o agente que confere a diagramação de qualquer site. Para instalar no seu Mac: `sh ferramentas/diagramacao/instalar.sh`. |
 | `ferramentas/` | `diagramacao/medir.mjs`, a régua do diagramador (Playwright). |
-| `guardado/` | A loja (preços, cadeado, instalação, carrinho e WhatsApp) tirada do ar em 15/12/2026, com o passo a passo para voltar. |
+| `guardado/` | A loja (preços, cadeado, instalação e carrinho) tirada do ar em 15/12/2026, com o passo a passo para voltar. |
 | `previas/` | Vídeo e print do hero, e as comparações de antes e depois (celular e diagramação), para mostrar sem abrir o site. |
 | `tratado/` | Os 18 vídeos tratados (MP4) e 81 quadros em foto. |
 
@@ -19,6 +19,10 @@ Os vídeos originais (`.MOV`, 112 MB) não estão aqui, por tamanho; ficam no Ma
 ## O hero
 
 Igual ao do DFC: texto gigante em Anton, logo no canto superior esquerdo e, no vão do meio, a trava em 3D (three.js, modelada em código a partir dos vídeos). Rolando para baixo ela sai deitada, o arco levanta, a haste sobe, estica, encaixa no garfo e o cadeado fecha; rolando para cima, faz o contrário.
+
+## Solicitação e WhatsApp
+
+Enquanto a loja está fora do ar, o site pede contato. O botão verde do WhatsApp, (19) 98603-9773, fica em todas as telas, e "Quero a minha" leva ao formulário (`site/solicitar.js`). As respostas chegam por e-mail pelo FormSubmit, e o endereço não aparece na página. Os detalhes estão no `CLAUDE.md`.
 
 ## Cores
 
