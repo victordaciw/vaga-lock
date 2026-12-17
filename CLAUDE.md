@@ -38,7 +38,7 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
   - O WhatsApp da Vaga Lock é (19) 98603-9773: botão verde flutuante em todas as telas, link no rodapé e atalho no formulário.
   - "Quero a minha" (menu e bloco azul) leva ao formulário `#solicitar`: nome, WhatsApp, cidade, quantas vagas e mensagem.
   - As respostas vão por e-mail pelo FormSubmit (formsubmit.co: grátis, sem servidor nosso), para o e-mail que o Victor passou em 17/12.
-  - O Victor pediu que o envio fosse secreto. Por isso o e-mail não aparece na página e não deve ser escrito em lugar nenhum deste repositório: ele fica só em `site/solicitar.js`, em base64. Como o repositório é público, quem ler o código consegue decodificar. Para tirá-lo de vez, troque-o pelo código que o FormSubmit manda no e-mail de ativação.
+  - O Victor pediu que o envio fosse secreto. Por isso o e-mail não aparece na página e não deve ser escrito em lugar nenhum deste repositório: ele fica só em `site/solicitar.js`, em base64. Como o repositório é público, quem ler o código consegue decodificar. Dava para trocá-lo pelo código que o FormSubmit manda no e-mail de ativação, mas em 17/12 o Victor escolheu deixar como está: não ofereça a troca de novo.
   - Na primeira solicitação, o FormSubmit manda um e-mail de ativação para esse endereço, e alguém precisa clicar em "Activate Form". Até lá, e sempre que o envio falhar, a pessoa vê um botão com a solicitação pronta para mandar pelo WhatsApp.
   - Enquanto a pessoa digita no formulário, o botão flutuante sai da frente.
 - Quando a loja voltar:
@@ -86,7 +86,7 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 
 ## O que falta
 
-- Ativar o formulário: na primeira solicitação, clicar em "Activate Form" no e-mail que o FormSubmit manda. Depois, se o Victor quiser, trocar o e-mail em `site/solicitar.js` pelo código que vem nesse e-mail.
+- Ativar o formulário: na primeira solicitação, clicar em "Activate Form" no e-mail que o FormSubmit manda (olhar também o spam).
 - Voltar com a loja quando o Victor tiver o CNPJ (`guardado/loja.html`). O WhatsApp da empresa já existe: (19) 98603-9773.
 
 - Opcional: marcar "Enforce HTTPS" em Settings → Pages. O site já manda para https sozinho.
