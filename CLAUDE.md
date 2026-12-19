@@ -39,7 +39,7 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
   - "Quero a minha" (menu e bloco azul) leva ao formulário `#solicitar`: nome, WhatsApp, cidade, quantas vagas e mensagem.
   - As respostas vão por e-mail pelo FormSubmit (formsubmit.co: grátis, sem servidor nosso), para o e-mail que o Victor passou em 17/12.
   - O Victor pediu que o envio fosse secreto. Por isso o e-mail não aparece na página e não deve ser escrito em lugar nenhum deste repositório: ele fica só em `site/solicitar.js`, em base64. Como o repositório é público, quem ler o código consegue decodificar. Dava para trocá-lo pelo código que o FormSubmit manda no e-mail de ativação, mas em 17/12 o Victor escolheu deixar como está: não ofereça a troca de novo.
-  - O formulário está ativado desde 19/12/2026: o Victor clicou em "Activate Form" no e-mail do FormSubmit. Se o endereço de destino mudar, o FormSubmit pede a ativação de novo.
+  - O formulário está ativado e testado desde 19/12/2026: o Victor clicou em "Activate Form" no e-mail do FormSubmit e o teste seguinte chegou. Se o endereço de destino mudar, o FormSubmit pede a ativação de novo.
   - Se o envio falhar, a pessoa vê um botão com a solicitação pronta para mandar pelo WhatsApp.
   - Enquanto a pessoa digita no formulário, o botão flutuante sai da frente.
 - Quando a loja voltar:
