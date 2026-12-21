@@ -39,7 +39,8 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
   - "Quero a minha" (menu e bloco azul) leva ao formulário `#solicitar`: nome, WhatsApp, cidade, quantas vagas e mensagem.
   - As respostas vão por e-mail pelo FormSubmit (formsubmit.co: grátis, sem servidor nosso), para o e-mail que o Victor passou em 17/12.
   - O Victor pediu que o envio fosse secreto. Por isso o e-mail não aparece na página e não deve ser escrito em lugar nenhum deste repositório: ele fica só em `site/solicitar.js`, em base64. Como o repositório é público, quem ler o código consegue decodificar. Dava para trocá-lo pelo código que o FormSubmit manda no e-mail de ativação, mas em 17/12 o Victor escolheu deixar como está: não ofereça a troca de novo.
-  - O formulário está ativado e testado desde 19/12/2026: o Victor clicou em "Activate Form" no e-mail do FormSubmit e o teste seguinte chegou. Se o endereço de destino mudar, o FormSubmit pede a ativação de novo.
+  - Ativação: em 19/12/2026 o Victor clicou em "Activate Form" e disse que o teste chegou. Mas em 21/12 o FormSubmit respondeu "This form needs Activation" aos testes do Claude feitos no site no ar, e mandou um novo e-mail de ativação. Enquanto não for ativado, nenhuma solicitação chega por e-mail; a pessoa só vê o botão do WhatsApp. Se o endereço de destino mudar, o FormSubmit pede a ativação de novo.
+  - Em 21/12 o FormSubmit estava lento: de 60 a 75 segundos para responder, às vezes com erro 522.
   - Se o envio falhar, a pessoa vê um botão com a solicitação pronta para mandar pelo WhatsApp.
   - Enquanto a pessoa digita no formulário, o botão flutuante sai da frente.
 - Quando a loja voltar:
@@ -87,6 +88,7 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 
 ## O que falta
 
+- Ativar de novo o formulário: clicar em "Activate Form" no e-mail que o FormSubmit mandou em 21/12, perto das 17h, e mandar um teste pelo site.
 - Voltar com a loja quando o Victor tiver o CNPJ (`guardado/loja.html`). O WhatsApp da empresa já existe: (19) 98603-9773.
 
 - Opcional: marcar "Enforce HTTPS" em Settings → Pages. O site já manda para https sozinho.
