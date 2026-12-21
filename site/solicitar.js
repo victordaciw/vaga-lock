@@ -80,6 +80,9 @@ function iniciar(form) {
 
     botao.disabled = true;
     avisar("", "Enviando…");
+    // o FormSubmit às vezes leva mais de 1 minuto (21/12/2026): depois de 15 s a pessoa já ganha o atalho
+    // do WhatsApp, e o envio continua por trás; quando ele responder, o aviso troca sozinho
+    const demora = setTimeout(() => avisar("", "Está demorando mais que o normal. Pode esperar aqui ou mandar agora pelo WhatsApp: ", linkWhats(d)), 15000);
     try {
       const r = await fetch("https://formsubmit.co/ajax/" + DESTINO, {
         method: "POST",
@@ -99,6 +102,7 @@ function iniciar(form) {
       console.warn("Vaga Lock · o formulário não enviou:", err.message); // ex.: ainda falta clicar em "Activate Form"
       avisar("erro", "Não deu para enviar agora. A sua solicitação já está pronta para mandar pelo WhatsApp: ", linkWhats(d));
     } finally {
+      clearTimeout(demora);
       botao.disabled = false;
     }
   });
