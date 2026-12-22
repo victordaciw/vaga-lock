@@ -54,6 +54,7 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
   - Vai pelo mesmo FormSubmit e para o mesmo e-mail da solicitação, com o assunto "Novo representante (ou instalador) pelo site Vaga Lock". O código dos dois formulários é o mesmo, em `site/solicitar.js`.
   - O representante recebe uma tabela de preço própria e o instalador, dicas de como mexer na peça. Isso é feito pelo WhatsApp, fora do site: o site não mostra preço.
   - O rodapé tem o link "Seja parceiro".
+  - Teste de 22/12/2026, feito pelo Claude no site no ar: o FormSubmit aceitou em 2 s, sem pedir nova ativação, e o e-mail chegou, segundo o Victor.
 - Quando a loja voltar:
   - preços em `site/loja/precos.js` (fonte única, usada também pelo servidor em `worker/`);
   - frete grátis em `site/loja/regiao.js`;
