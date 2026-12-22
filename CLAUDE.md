@@ -34,6 +34,9 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
   - a haste fica sempre presa no garfo e nunca sobe sozinha;
   - o cadeado fecha na mão;
   - o endereço na barra é ".com.br".
+- Em 22/12/2026 o Victor decidiu deixar o vídeo como está, com duas diferenças da peça real. Não ofereça refazer:
+  - no plano 2, a base da haste aparece na frente do arco (na peça, ela fica atrás);
+  - nos planos 4 e 5, o cadeado abraça a haste por fora, em vez de passar pelo furo.
 - No site, a seção `#como-funciona` mostra a versão leve (`site/media/`), muda, com botão para ligar o som.
   - Ao trocar o vídeo, mude o `?v=` dos quatro endereços dele no `index.html`. Senão, quem já viu o site pode continuar vendo o antigo.
 - As fotos dos passos 1, 2 e 4 e a da história (`site/img/`) são quadros dos planos 1, 2, 4 e 5 corrigidos. A do passo 3 vem do plano 3, que não mudou. Se refizer um plano, corte de novo a foto dele.
