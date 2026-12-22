@@ -15,6 +15,8 @@
   --vl-mute:#6b6f76;
   --vl-white:#ffffff;
   --vl-paper:#f6f6f4;
+  --vl-escuro:#0d0d0e; /* visual B · Garagem (22/12/2026): fundo do vídeo e do rodapé */
+  --vl-listra:repeating-linear-gradient(-45deg,var(--vl-red) 0 8px,#eef0f3 8px 16px); /* a faixa refletiva da peça, vermelha e prata */
   --vl-metal:linear-gradient(180deg,#ff6a5f 0%,#e11b24 38%,#9c0a12 52%,#e2232b 72%,#ff8a7f 100%);
   /* diagramação (30/11): uma escala de tipos, uma de espaços e poucos raios.
      tipos: rótulo 12 · nota 14 · texto 16 · abertura 18 · subtítulo 22 · título de cartão 28 · número 36 (+ títulos de vitrine) */
@@ -155,15 +157,27 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (max-width:1560px){.vl-hero__caption{display:none}}
 
 /* ================= A peça em ação (vídeo) ================= */
-.vl-film{position:relative;background:#fff;padding:var(--secao) 16px;overflow:hidden}
-.vl-film::before{content:"";position:absolute;inset:auto -10% -30% -10%;height:70%;
-  background:radial-gradient(50% 60% at 50% 0%,rgba(215,20,29,.10),transparent 70%),radial-gradient(30% 40% at 80% 20%,rgba(255,196,0,.12),transparent 70%);pointer-events:none}
+/* visual B · Garagem (22/12/2026): o vídeo numa garagem escura, com as linhas amarelas da vaga no chão */
+.vl-film{position:relative;isolation:isolate;background:var(--vl-escuro);padding:var(--secao) 16px;overflow:hidden}
+/* brilho vermelho atrás do vídeo */
+.vl-film::before{content:"";position:absolute;inset:auto -10% -10% -10%;height:85%;z-index:-1;pointer-events:none;
+  background:radial-gradient(42% 50% at 50% 34%,rgba(215,20,29,.30),transparent 70%)}
+/* o chão da garagem: as linhas amarelas da vaga, em perspectiva */
+.vl-film::after{content:"";position:absolute;left:-60%;right:-60%;bottom:-40px;height:900px;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(rgba(255,196,0,.8),rgba(255,196,0,.8)) 0 30%/100% 6px no-repeat,
+    repeating-linear-gradient(90deg,rgba(255,196,0,.6) 0 6px,transparent 6px 320px);
+  transform:perspective(800px) rotateX(62deg);transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.55) 35%,transparent 80%);mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.55) 35%,transparent 80%)}
 .vl-film__head{max-width:1200px;margin:0 auto 40px;position:relative}
 .vl-film__kicker{margin:0 0 12px;font-size:var(--t-rotulo);line-height:1.3;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--vl-red)}
 .vl-film__title{margin:0;font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:clamp(48px,8vw,120px);line-height:.92;text-transform:uppercase;color:var(--vl-ink)}
 .vl-film__title .is-red{background:var(--vl-metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* no escuro, sobretítulo amarelo e título branco (--escuro). "Peça a sua" e "Seja parceiro" usam as mesmas classes no fundo claro */
+.vl-film__kicker--escuro{color:var(--vl-yellow)}
+.vl-film__title--escuro{color:#fff}
 .vl-film__frame{position:relative;max-width:1200px;margin:0 auto;border-radius:var(--r-g);overflow:hidden;
-  box-shadow:0 40px 90px -30px rgba(142,7,16,.45),0 0 0 1px rgba(20,20,20,.06);background:#111}
+  box-shadow:0 40px 100px -30px rgba(215,20,29,.55),0 0 0 1px rgba(255,255,255,.08);background:#111}
 .vl-film__video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .vl-film__sound{position:absolute;right:16px;bottom:16px;font:600 var(--t-rotulo)/1 "Inter",sans-serif;letter-spacing:.06em;text-transform:uppercase;
   color:var(--vl-ink);padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.9);cursor:pointer;
@@ -171,11 +185,24 @@ button,input,select,textarea{font:inherit;color:inherit}
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .vl-film__sound[aria-pressed="true"]{color:#fff;background:var(--vl-metal);border-color:rgba(255,255,255,.4)}
 .vl-film__points{max-width:1200px;margin:24px auto 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative}
-.vl-film__points li{font-size:var(--t-texto);line-height:1.5;color:#3a3d42;padding:20px 24px;border-radius:20px;
-  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.6));border:1px solid #fff;box-shadow:0 10px 30px rgba(20,20,20,.06);
-  border-top:3px solid var(--vl-yellow)}
-.vl-film__points b{color:var(--vl-ink)}
+/* cartões escuros, com a faixa refletiva no topo */
+.vl-film__points li{position:relative;overflow:hidden;font-size:var(--t-texto);line-height:1.5;color:#b9bcc2;padding:28px 24px 20px;border-radius:20px;
+  background:rgba(22,22,24,.82);border:1px solid rgba(255,255,255,.08);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.vl-film__points li::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:var(--vl-listra)}
+.vl-film__points b{color:#fff}
 @media (max-width:760px){.vl-film{padding:80px 12px 70px}.vl-film__frame{border-radius:18px}.vl-film__points{grid-template-columns:1fr}}
+
+/* ---------- faixa vermelha que corre entre o topo e o vídeo (visual B, 22/12/2026) ----------
+   é enfeite (aria-hidden): as frases já estão na página. Para com o mouse em cima e fica parada para quem pede menos movimento */
+.vl-faixa{position:relative;overflow:hidden;background:var(--vl-red);color:#fff;padding:12px 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(0,0,0,.15)}
+.vl-faixa__trilho{display:flex;align-items:center;width:max-content;animation:vl-faixa 42s linear infinite}
+.vl-faixa:hover .vl-faixa__trilho{animation-play-state:paused}
+.vl-faixa span{font:400 var(--t-num)/1 "Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;margin-right:28px}
+.vl-faixa i{flex:none;width:48px;height:16px;border-radius:4px;margin-right:28px;
+  background:repeating-linear-gradient(-45deg,#fff 0 6px,rgba(255,255,255,.28) 6px 12px)}
+@keyframes vl-faixa{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.vl-faixa__trilho{animation:none}}
 
 /* ================= Loja ================= */
 .vl-loja{position:relative;background:var(--vl-paper);padding:var(--secao) 16px}
@@ -239,8 +266,16 @@ button,input,select,textarea{font:inherit;color:inherit}
 .vl-cart__aviso{order:2;margin:12px 0 0;font-size:var(--t-nota);color:var(--vl-red);min-height:1em}
 /* rodapé na mesma coluna de 1200 px do resto do site */
 /* à direita, folga para o botão flutuante do WhatsApp não cobrir o telefone no fim da página */
-.vl-rodape{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:32px max(100px,calc((100% - 1200px) / 2)) 32px max(16px,calc((100% - 1200px) / 2));background:#fff;border-top:1px solid #eee;font-size:var(--t-nota);color:var(--vl-mute)}
-.vl-rodape a{color:var(--vl-ink);font-weight:600}
+/* rodapé (visual B, 22/12/2026): escuro, com a faixa refletiva em cima e a frase da marca. À direita fica a folga do botão do WhatsApp */
+.vl-rodape{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px 48px;
+  padding:64px max(100px,calc((100% - 1200px) / 2)) 40px max(16px,calc((100% - 1200px) / 2));background:var(--vl-escuro);font-size:var(--t-nota);color:#b9bcc2}
+.vl-rodape::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;background:var(--vl-listra)}
+.vl-rodape__frase{grid-column:1/-1;margin:0;font:400 clamp(48px,7vw,104px)/.95 "Anton",Impact,sans-serif;text-transform:uppercase;color:#fff}
+.vl-rodape__frase .is-red{background:var(--vl-metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vl-rodape img{display:block;width:150px;height:auto}
+.vl-rodape__contato{margin:0}
+.vl-rodape__contato i{font-style:normal;margin:0 8px;color:#6b6f76}
+.vl-rodape a{color:#fff;font-weight:600}
 @media (max-width:980px){.vl-loja__grid{grid-template-columns:minmax(0,1fr)}.vl-cart{position:static}}
 @media (max-width:560px){.vl-prod{grid-template-columns:1fr}.vl-prod img{width:100%;height:220px}.vl-faixas{grid-template-columns:1fr 1fr 1fr}}
 
@@ -290,7 +325,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* a única chamada do bloco é a principal: botão cheio (branco sobre o azul), não só contorno */
 .ed-btn--claro{grid-column:2;border:1px solid #fff;color:var(--color-cerulean);background:#fff}
 .ed-btn--claro:hover{background:rgba(255,255,255,.88)}
-@media (max-width:1279px){.ed__passos{grid-template-columns:1fr 1fr}.vl-film__points li{padding:16px}}
+@media (max-width:1279px){.ed__passos{grid-template-columns:1fr 1fr}.vl-film__points li{padding:24px 16px 16px}}
 @media (max-width:980px){.ed__historia{grid-template-columns:1fr}.ed__fig{position:static}.ed-azul{grid-template-columns:1fr;padding:48px 28px}.ed-btn--claro{grid-column:auto}}
 @media (max-width:560px){.ed__passos{grid-template-columns:1fr}}
 
@@ -435,7 +470,10 @@ body:has(.vl-sol__form :focus) .vl-whats{opacity:0;transform:scale(.8);pointer-e
   .vl-film__video{aspect-ratio:1/1}
   .vl-film__sound{min-height:44px;padding:0 16px;right:12px;bottom:12px}
   .vl-film__points{grid-template-columns:1fr;gap:12px;margin-top:16px}
-  .vl-film__points li{padding:16px;border-radius:16px}
+  .vl-film__points li{padding:24px 16px 16px;border-radius:16px}
+  /* faixa vermelha: menor no celular */
+  .vl-faixa span{font-size:var(--t-sub);margin-right:20px}
+  .vl-faixa i{width:40px;height:12px;margin-right:20px}
 
   /* ---- como funciona + história (estilo editorial) ---- */
   .ed__wrap{gap:48px}
@@ -513,8 +551,11 @@ body:has(.vl-sol__form :focus) .vl-whats{opacity:0;transform:scale(.8);pointer-e
 
   /* ---- rodapé ---- */
   /* rodapé alinhado à esquerda, como todo o resto da página (antes centralizado) */
-  .vl-rodape{flex-direction:column;align-items:flex-start;text-align:left;gap:8px;padding:32px 80px calc(32px + env(safe-area-inset-bottom)) 16px}
-  .vl-rodape p{margin:0}
+  .vl-rodape{grid-template-columns:minmax(0,1fr);gap:16px;padding:64px 80px calc(32px + env(safe-area-inset-bottom)) 16px}
+  .vl-rodape__frase{font-size:clamp(40px,12vw,56px)}
+  /* contato um embaixo do outro, sem o ponto solto quando a linha quebra */
+  .vl-rodape__contato{display:flex;flex-direction:column;align-items:flex-start}
+  .vl-rodape__contato i{display:none}
   .vl-rodape a{display:inline-flex;align-items:center;min-height:44px}
 
   /* resposta ao toque (feedback em menos de 0,1 s) */

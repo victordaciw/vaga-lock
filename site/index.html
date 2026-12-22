@@ -22,8 +22,8 @@
 <meta property="og:image:alt" content="A Vaga Lock armada e trancada com cadeado numa garagem">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vaga-lock.css">
-<script>/* prévia do visual (22/12/2026): ?visual=a, b ou c. Sem isso, nada muda (ver visual/previa.js) */ (function () { var v = new URLSearchParams(location.search).get("visual"); if (/^[abc]$/.test(v || "")) { var s = document.createElement("script"); s.src = "visual/previa.js?v=1"; s.dataset.opcao = v; document.head.appendChild(s); } })();</script>
+<!-- ?v= muda quando o CSS muda, para ninguém ficar com a versão antiga guardada no navegador -->
+<link rel="stylesheet" href="vaga-lock.css?v=20261222">
 <script type="importmap">
 { "imports": {
   "three": "./vendor/three/three.module.js",
@@ -75,11 +75,19 @@
   </div>
 </section>
 
+<!-- faixa vermelha que corre com as frases da marca (visual B, 22/12/2026). É enfeite: o leitor de tela pula -->
+<div class="vl-faixa" aria-hidden="true">
+  <div class="vl-faixa__trilho">
+    <span>Sua vaga sempre livre</span><i></i><span>Todo dia</span><i></i><span>Sem motor</span><i></i><span>Sem bateria</span><i></i><span>Sem controle remoto</span><i></i><span>Levanta, trava e pronto</span><i></i>
+    <span>Sua vaga sempre livre</span><i></i><span>Todo dia</span><i></i><span>Sem motor</span><i></i><span>Sem bateria</span><i></i><span>Sem controle remoto</span><i></i><span>Levanta, trava e pronto</span><i></i>
+  </div>
+</div>
+
 <!-- ================= A PEÇA EM AÇÃO (vídeo do Higgsfield) ================= -->
 <section class="vl-film" id="como-funciona">
   <div class="vl-film__head">
-    <p class="vl-film__kicker">A peça em ação</p>
-    <h2 class="vl-film__title">Levanta, <span class="is-red">trava</span> e pronto.</h2>
+    <p class="vl-film__kicker vl-film__kicker--escuro">A peça em ação</p>
+    <h2 class="vl-film__title vl-film__title--escuro">Levanta, <span class="is-red">trava</span> e pronto.</h2>
   </div>
   <figure class="vl-film__frame">
     <video class="vl-film__video" poster="media/vaga-lock-cinematico.jpg?v=2"
@@ -279,8 +287,9 @@
 </section>
 
 <footer class="vl-rodape" id="contato">
-  <img src="img/vaga-lock-horizontal.svg" alt="Vaga Lock" width="150" height="32">
-  <p>Campinas-SP · <a href="https://wa.me/5519986039773" target="_blank" rel="noopener">(19) 98603-9773</a> · <a href="#parceiros">Seja parceiro</a></p>
+  <p class="vl-rodape__frase">Sua vaga sempre <span class="is-red">livre</span>,<br>todo dia.</p>
+  <img src="img/vaga-lock-horizontal-sobre-escuro.svg" alt="Vaga Lock" width="150" height="32">
+  <p class="vl-rodape__contato">Campinas-SP <i aria-hidden="true">·</i> <a href="https://wa.me/5519986039773" target="_blank" rel="noopener">(19)&nbsp;98603-9773</a> <i aria-hidden="true">·</i> <a href="#parceiros">Seja parceiro</a></p>
 </footer>
 
 <!-- botão flutuante do WhatsApp (em todas as telas) -->

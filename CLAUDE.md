@@ -8,7 +8,7 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 
 - O repositório é **público** (decisão do Victor em 29/11/2026). Não suba aqui senha, chave, dado de cliente nem endereço.
 - O domínio vagalock.com.br, impresso na peça, está na conta da Hostinger do Victor (confirmado em 08/12/2026) e passa a apontar para este site. O site antigo da peça nunca respondeu. Por isso medidas, preço, instalação, garantia e contatos continuam "a confirmar" no documento. Não invente esses dados.
-- O fundo do site é **branco**. Em 29/11 o Victor testou um fundo animado vermelho (ShaderGradient) e não gostou.
+- O fundo do site é **branco**. Em 29/11 o Victor testou um fundo animado vermelho (ShaderGradient) e não gostou. Desde 22/12/2026, só a seção do vídeo e o rodapé são escuros (ver "Visual").
 - O logo foi feito à mão em SVG (`logo/`), com a fonte Anton convertida em curvas. O ícone é a própria peça.
 - A terceira linha do hero era "PRA VOCÊ"; virou "TODO DIA" porque o acento do Ê batia no "LIVRE" de cima.
 - O Victor escreve em português, direto e sem jargão. Mostre resultado com print ou vídeo.
@@ -77,14 +77,15 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
   - frete grátis em `site/loja/regiao.js`;
   - sem `API` em `site/loja/config.js`, o pedido fecha no WhatsApp.
 
-## Prévia do visual (22/12/2026)
+## Visual (escolhido em 22/12/2026)
 
-- Na revisão de 21/12/2026 o site foi chamado de "muito branco" e "muito simples". Há três versões para o Victor escolher, todas com o fundo branco:
-  - `?visual=a` · Faixa: faixa vermelha correndo depois do hero, listras da faixa refletiva nos cartões do vídeo e no rodapé, e a frase da marca no rodapé;
-  - `?visual=b` · Garagem: a A, mais a seção do vídeo e o rodapé em preto, com as linhas amarelas da vaga no chão;
-  - `?visual=c` · Marca forte: a B, mais duas fitas cruzadas e o bloco azul em vermelho.
-- Sem o parâmetro, a página não muda. O código fica em `site/visual/`, e o logo para fundo escuro é `site/img/vaga-lock-horizontal-sobre-escuro.svg`.
-- Quando ele escolher, passe a opção para o `vaga-lock.css` e o `index.html`, apague `site/visual/` e o script da prévia no `index.html`, e rode a régua.
+- Na revisão de 21/12/2026 o site foi chamado de "muito branco" e "muito simples". O Victor viu três versões no ar e escolheu a B, "Garagem":
+  - logo depois do topo corre uma faixa vermelha com frases que já estão no site. Ela é enfeite (`aria-hidden`), para com o mouse em cima e fica parada para quem pede menos movimento;
+  - a seção do vídeo é escura (`--vl-escuro`), com brilho vermelho atrás do vídeo e as linhas amarelas da vaga no chão;
+  - os cartões do vídeo e o rodapé levam as listras da faixa refletiva (`--vl-listra`);
+  - o rodapé é escuro e fecha com "Sua vaga sempre livre, todo dia", com o logo para fundo escuro (`logo/vaga-lock-horizontal-sobre-escuro.svg`).
+- Ficaram de fora a A (só a faixa, com o resto branco) e a C (fitas cruzadas e o bloco azul em vermelho).
+- O sobretítulo e o título do vídeo usam as classes `--escuro`. "Peça a sua" e "Seja parceiro" usam as mesmas classes no fundo claro: não mude a cor delas sem o `--escuro`, senão o título some no claro.
 
 ## Celular
 
@@ -95,8 +96,8 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 - O agente `diagramador` (`.claude/agents/diagramador.md`) passa o site pelo filtro de diagramação.
   - A régua dele é `ferramentas/diagramacao/medir.mjs`.
   - As regras, com a fonte de cada uma, estão em `docs/diagramacao/regras.md`.
-  - Antes de mexer no layout, rode a régua e compare com `docs/diagramacao/medicoes/atual.md`: 1 erro e 31 atenções em 6 larguras, em 22/12/2026, já com a seção de parceiros e os textos novos da haste. A medição de 01/12 (1 erro e 36 atenções) está em `depois.md`.
-  - A régua não conta como seção o que é `position: fixed`, como o botão do WhatsApp.
+  - Antes de mexer no layout, rode a régua e compare com `docs/diagramacao/medicoes/atual.md`: 1 erro e 31 atenções em 6 larguras, em 22/12/2026, já com a seção de parceiros, os textos novos da haste e o visual B (Garagem). A medição de 01/12 (1 erro e 36 atenções) está em `depois.md`.
+  - A régua não conta como seção o que é `position: fixed`, como o botão do WhatsApp, nem o enfeite com `aria-hidden`, como a faixa vermelha.
 - As escalas ficam no `:root` de `site/vaga-lock.css`. Não use tamanho solto: escolha um degrau.
   - Letra: `--t-rotulo` 12 (13 no celular), `--t-nota` 14, `--t-texto` 16, `--t-lead` 18, `--t-sub` 22, `--t-h3` 28 e `--t-num` 36. Os títulos de vitrine em Anton ficam fora da escala.
   - Respiro de seção: `--secao`, com 112 px no computador e 64 no celular.
