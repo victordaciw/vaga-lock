@@ -77,6 +77,15 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
   - frete grátis em `site/loja/regiao.js`;
   - sem `API` em `site/loja/config.js`, o pedido fecha no WhatsApp.
 
+## Prévia do visual (22/12/2026)
+
+- Na revisão de 21/12/2026 o site foi chamado de "muito branco" e "muito simples". Há três versões para o Victor escolher, todas com o fundo branco:
+  - `?visual=a` · Faixa: faixa vermelha correndo depois do hero, listras da faixa refletiva nos cartões do vídeo e no rodapé, e a frase da marca no rodapé;
+  - `?visual=b` · Garagem: a A, mais a seção do vídeo e o rodapé em preto, com as linhas amarelas da vaga no chão;
+  - `?visual=c` · Marca forte: a B, mais duas fitas cruzadas e o bloco azul em vermelho.
+- Sem o parâmetro, a página não muda. O código fica em `site/visual/`, e o logo para fundo escuro é `site/img/vaga-lock-horizontal-sobre-escuro.svg`.
+- Quando ele escolher, passe a opção para o `vaga-lock.css` e o `index.html`, apague `site/visual/` e o script da prévia no `index.html`, e rode a régua.
+
 ## Celular
 
 - Passada de usabilidade em 30/11/2026: regras, fontes e números em `docs/celular.md`. Antes de mexer no layout do celular, leia esse arquivo e confira em 360, 390 e 430 px de largura (nada pode vazar para o lado; toque ≥ 44 px; texto ≥ 16 px).

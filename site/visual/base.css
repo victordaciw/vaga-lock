@@ -1,0 +1,34 @@
+/* Prévia do visual (22/12/2026), opção A · Faixa. Só entra com ?visual=a, b ou c no endereço (ver previa.js). */
+/* ===== comum às três opções ===== */
+:root{--vl-listra:repeating-linear-gradient(-45deg,var(--vl-red) 0 8px,#eef0f3 8px 16px)}
+
+/* faixa que corre, com as frases do próprio site */
+.vl-faixa{position:relative;overflow:hidden;background:var(--vl-red);color:#fff;padding:16px 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(0,0,0,.15)}
+.vl-faixa__trilho{display:flex;align-items:center;width:max-content;animation:vl-faixa 42s linear infinite}
+.vl-faixa span{font:400 32px/1 "Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;margin-right:28px}
+.vl-faixa i{flex:none;width:52px;height:18px;border-radius:3px;margin-right:28px;
+  background:repeating-linear-gradient(-45deg,#fff 0 7px,rgba(255,255,255,.28) 7px 14px)}
+@keyframes vl-faixa{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.vl-faixa__trilho{animation:none}}
+
+/* listras da faixa refletiva no topo dos cartões do vídeo */
+.vl-film__points li{border-top:0;position:relative;overflow:hidden;padding-top:28px}
+.vl-film__points li::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:var(--vl-listra)}
+
+/* rodapé: fecha com a frase da marca */
+.vl-rodape{position:relative;display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px 48px;
+  padding:72px max(16px,calc((100% - 1200px) / 2)) 40px;border-top:0}
+.vl-rodape::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;background:var(--vl-listra)}
+.vl-rodape__frase{grid-column:1/-1;margin:0;font:400 clamp(48px,7vw,104px)/.95 "Anton",Impact,sans-serif;text-transform:uppercase;color:var(--vl-ink)}
+.vl-rodape__frase em{font-style:normal;background:var(--vl-metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vl-rodape img{width:150px;height:auto}
+.vl-rodape p:not(.vl-rodape__frase){margin:0}
+@media (max-width:760px){
+  .vl-faixa{padding:12px 0}.vl-faixa span{font-size:24px;margin-right:20px}.vl-faixa i{width:40px;height:14px;margin-right:20px}
+  .vl-rodape{grid-template-columns:1fr;padding:56px 80px calc(32px + env(safe-area-inset-bottom)) 16px}
+  .vl-rodape__frase{font-size:clamp(40px,12vw,56px)}
+}
+
+.vl-rodape p:last-child{display:flex;flex-wrap:wrap;gap:4px 16px}
+@media (max-width:760px){.vl-rodape p:last-child{flex-direction:column;gap:0}}

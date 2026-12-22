@@ -1,0 +1,16 @@
+/* Prévia do visual (22/12/2026), opção C · Marca forte: entra junto com base.css e garagem.css. */
+/* ===== C: marca forte ===== */
+/* duas faixas cruzadas, como fita de isolamento */
+.vl-fitas{position:relative;height:200px;overflow:hidden;background:#fff}
+.vl-fitas .vl-faixa{position:absolute;left:-5%;right:-5%;top:50%}
+.vl-fitas .vl-faixa:first-child{transform:translateY(-50%) rotate(-3.4deg);z-index:2;box-shadow:0 12px 30px rgba(142,7,16,.3)}
+.vl-fitas .vl-faixa:last-child{transform:translateY(-50%) rotate(3.4deg);background:#141414}
+.vl-fitas .vl-faixa:last-child .vl-faixa__trilho{animation-direction:reverse}
+.vl-fitas .vl-faixa:last-child i{background:repeating-linear-gradient(-45deg,var(--vl-yellow) 0 7px,rgba(255,196,0,.25) 7px 14px)}
+/* o bloco azul vira o vermelho da marca */
+.ed .ed-azul{background:var(--vl-red);background-image:radial-gradient(80% 120% at 100% 0%,rgba(255,106,95,.45),transparent 60%),radial-gradient(70% 90% at 0% 100%,rgba(142,7,16,.55),transparent 60%)}
+.ed .ed-btn--claro{color:var(--vl-red)}
+/* sobretítulos viram etiquetas */
+.vl-film__kicker{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--vl-red);color:#fff}
+.vl-film .vl-film__kicker{background:var(--vl-yellow);color:#141414}
+@media (max-width:760px){.vl-fitas{height:168px}.vl-fitas .vl-faixa:first-child{transform:translateY(-50%) rotate(-8deg)}.vl-fitas .vl-faixa:last-child{transform:translateY(-50%) rotate(8deg)}}
