@@ -16,7 +16,11 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 ## Como o hero funciona
 
 - `site/vaga-lock-3d.js`: a peça inteira em código (arco, faixas refletivas, bases com dobradiça, garfo, haste telescópica, ponteira de borracha, cadeado). As medidas estão no topo do arquivo, estimadas pelos vídeos.
-- A rolagem vai de 0 a 1 dentro de `.vl-track` (320 vh); o hero fica preso no topo. Fases: 0–0,08 deitada; 0,08–0,42 o arco levanta; 0,42–0,64 a haste sobe; 0,66–0,82 a haste estica e encaixa; 0,85–0,97 o cadeado entra.
+- A rolagem vai de 0 a 1 dentro de `.vl-track` (320 vh); o hero fica preso no topo. Fases: 0–0,08 deitada; 0,08–0,66 o arco levanta e a haste vem junto; 0,66–0,85 em pé; 0,85–0,97 o cadeado entra.
+- A haste nunca sai do garfo (corrigido em 22/12/2026, como nas fotos da peça):
+  - a base dela fica atrás das bases do arco, e o arco tomba para a frente;
+  - o tubo grosso, com a ponteira, fica em cima, preso no pino do garfo, e corre sobre o fino, que sai da base;
+  - o cadeado entra perto do topo da haste.
 - three.js r160 e as fontes estão dentro de `site/vendor/` e `site/fonts/`: o site não depende de CDN.
 
 ## O vídeo
@@ -32,6 +36,7 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
   - o endereço na barra é ".com.br".
 - No site, a seção `#como-funciona` mostra a versão leve (`site/media/`), muda, com botão para ligar o som.
   - Ao trocar o vídeo, mude o `?v=` dos quatro endereços dele no `index.html`. Senão, quem já viu o site pode continuar vendo o antigo.
+- As fotos dos passos 1, 2 e 4 e a da história (`site/img/`) são quadros dos planos 1, 2, 4 e 5 corrigidos. A do passo 3 vem do plano 3, que não mudou. Se refizer um plano, corte de novo a foto dele.
 
 ## As seções depois do vídeo
 
@@ -78,7 +83,7 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 - O agente `diagramador` (`.claude/agents/diagramador.md`) passa o site pelo filtro de diagramação.
   - A régua dele é `ferramentas/diagramacao/medir.mjs`.
   - As regras, com a fonte de cada uma, estão em `docs/diagramacao/regras.md`.
-  - Antes de mexer no layout, rode a régua e compare com `docs/diagramacao/medicoes/atual.md`: 1 erro e 32 atenções em 6 larguras, em 22/12/2026, já com a seção de parceiros (o mesmo resultado de 17/12). A medição de 01/12 (1 erro e 36 atenções) está em `depois.md`.
+  - Antes de mexer no layout, rode a régua e compare com `docs/diagramacao/medicoes/atual.md`: 1 erro e 31 atenções em 6 larguras, em 22/12/2026, já com a seção de parceiros e os textos novos da haste. A medição de 01/12 (1 erro e 36 atenções) está em `depois.md`.
   - A régua não conta como seção o que é `position: fixed`, como o botão do WhatsApp.
 - As escalas ficam no `:root` de `site/vaga-lock.css`. Não use tamanho solto: escolha um degrau.
   - Letra: `--t-rotulo` 12 (13 no celular), `--t-nota` 14, `--t-texto` 16, `--t-lead` 18, `--t-sub` 22, `--t-h3` 28 e `--t-num` 36. Os títulos de vitrine em Anton ficam fora da escala.

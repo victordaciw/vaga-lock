@@ -68,3 +68,4 @@ O que foi feito, com 50 créditos:
 - Os clipes em `clipes/` são os novos. Os antigos continuam no histórico do git.
 - A montagem é feita por `ferramentas/video/montar.py`. Ele refaz a trilha com um impacto em cada corte e com o estalo no momento em que o cadeado fecha.
 - Nos planos 4 e 5, o arco do cadeado abraça a haste pela frente, como no plano 4 antigo, que foi aprovado na revisão. Na peça real, ele passa pelo furo da haste.
+- No plano 2, a base da haste aparece na frente do arco. Na peça real ela fica atrás, do lado contrário ao letreiro: o arco tomba para a frente e a haste deita dentro do U (fotos IMG_1853 a IMG_1857 e IMG_1869). A revisão não apontou isso, e o plano ficou como está. O hero 3D do site já segue a peça real.

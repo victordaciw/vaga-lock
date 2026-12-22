@@ -18,7 +18,7 @@ Os vídeos originais (`.MOV`, 112 MB) não estão aqui, por tamanho; ficam no Ma
 
 ## O hero
 
-Igual ao do DFC: texto gigante em Anton, logo no canto superior esquerdo e, no vão do meio, a trava em 3D (three.js, modelada em código a partir dos vídeos). Rolando para baixo ela sai deitada, o arco levanta, a haste sobe, estica, encaixa no garfo e o cadeado fecha; rolando para cima, faz o contrário.
+Igual ao do DFC: texto gigante em Anton, logo no canto superior esquerdo e, no vão do meio, a trava em 3D (three.js, modelada em código a partir dos vídeos). Rolando para baixo ela sai deitada, o arco levanta com a haste sempre presa no garfo e o cadeado fecha; rolando para cima, faz o contrário.
 
 ## Solicitação e WhatsApp
 

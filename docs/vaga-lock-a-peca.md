@@ -11,20 +11,21 @@ A Vaga Lock é uma **trava de vaga**: uma barreira de aço que fica presa no ch�
 1. **Arco em U (a barreira).** Tubo de aço com cantos arredondados, pintado de vermelho brilhante. Na barra de cima está escrito em branco "www.vagalock.com.br". As duas pernas do U são de tubo quadrado e terminam em dobradiças.
 2. **Duas bases do arco.** Chapas vermelhas dobradas em U, presas no chão, cada uma com um pino de dobradiça. As pernas do arco giram nesses pinos.
 3. **Faixas refletivas.** Nas pernas, perto das bases, há faixa refletiva prata quadriculada, que brilha forte com o farol, e faixa vermelha refletiva. Nas faixas aparecem impressos "APROVADO SENATRAN" e a marca **Avery Dennison** (fabricante da fita refletiva).
-4. **Haste de apoio (o braço que arma).** Tubo quadrado vermelho, **telescópico**: um tubo mais fino corre dentro de um mais grosso, e os dois têm furos. A ponta de baixo gira numa terceira base no chão, no meio, entre as bases do arco. A ponta de cima tem uma **ponteira de borracha preta**.
-5. **Garfo de encaixe.** Um suporte em U com pino, soldado embaixo da barra de cima do arco. É nele que a ponta da haste encaixa quando a trava está armada.
+4. **Haste de apoio (o braço que arma).** Tubo quadrado vermelho, **telescópico**: um tubo mais fino corre dentro de um mais grosso, e os dois têm furos. O tubo fino gira numa terceira base no chão, no meio, entre as bases do arco e um pouco atrás delas. O tubo grosso fica em cima e tem uma **ponteira de borracha preta**.
+5. **Garfo.** Um suporte em U com pino, soldado embaixo da barra de cima do arco. O pino atravessa a ponta da haste, logo abaixo da ponteira, e ela fica presa ali o tempo todo, com a trava deitada ou em pé.
 
 ## Como funciona
 
-**Fechada (deitada).** O arco fica deitado no chão, rente ao piso, e a haste fica deitada junto dele. Assim o carro do dono passa por cima.
+**Fechada (deitada).** O arco fica deitado no chão, rente ao piso, e a haste fica deitada dentro do U, ainda presa no garfo. Assim o carro do dono passa por cima.
 
 **Abrindo e armando:**
 1. Levanta-se o arco: ele gira nas duas bases até ficar em pé.
-2. Levanta-se a haste do meio: ela gira na base dela e sobe.
-3. A haste é esticada (o tubo de dentro sobe) até a ponteira preta entrar no garfo, embaixo da barra de cima. Armada, ela fica quase em pé, levemente inclinada.
-4. Com os furos alinhados, passa-se o **cadeado** (nas fotos, um Pado LT-30 de latão) pela haste. Ele trava o tubo esticado: a haste não encolhe, não sai do garfo, e o arco não deita. A vaga está bloqueada.
+2. A haste vem junto, sem sair do garfo: ela gira nas duas pontas e o tubo grosso corre sobre o fino. Com o arco em pé, ela fica quase em pé, levemente inclinada, da base dela até o garfo.
+3. Com os furos dos dois tubos alinhados, passa-se o **cadeado** (nas fotos, um Pado LT-30 de latão) pela haste, perto do topo. Ele trava o comprimento da haste, e o arco não deita. A vaga está bloqueada.
 
-**Abaixando:** o caminho inverso. Abre o cadeado, encolhe a haste até a ponteira sair do garfo, deita a haste e depois deita o arco no chão. O dono passa com o carro por cima.
+**Abaixando:** o caminho inverso. Abre o cadeado e tomba o arco para a frente, para o lado contrário ao da base da haste. A haste vai junto, presa no garfo, e deita dentro do U. O dono passa com o carro por cima.
+
+Na revisão de 21/12/2026 ficou claro que a haste não sobe separada nem sai do garfo. As fotos da peça deitada (IMG_1853 a IMG_1857) mostram a ponteira presa no garfo também com a trava no chão.
 
 **Onde se usa:** garagem de prédio (vaga demarcada, a peça no meio da vaga, perto da parede do fundo) e estacionamento aberto, de loja ou restaurante. Num dos vídeos um carro sai da vaga e a trava fica guardando o lugar.
 
@@ -51,7 +52,7 @@ A Vaga Lock é uma **trava de vaga**: uma barreira de aço que fica presa no ch�
 | IMG_1855, IMG_1857 | Arco deitado em perspectiva: curva do tubo, garfo, ponteira preta |
 | IMG_1856 | Vista de cima: as três bases, a haste e o arco montados no chão |
 | IMG_1858 | Detalhe: base com dobradiça, faixa refletiva e "SENATRAN" |
-| IMG_1859 a IMG_1862 | Peça armada: haste encaixada no garfo, "www.vagalock.com.br" na barra |
+| IMG_1859 a IMG_1862 | Peça armada: haste presa no garfo, "www.vagalock.com.br" na barra |
 | IMG_1863, IMG_1864 | Close do cadeado sendo passado e fechado na haste |
 | IMG_1869 a IMG_1872 | Estacionamento aberto: a trava armada ao lado das rodas de um carro |
 | IMG_1895, IMG_1896 | Estacionamento aberto: carro saindo da vaga, a trava em primeiro plano |

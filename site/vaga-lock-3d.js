@@ -5,12 +5,17 @@
    Medidas (metros, estimadas pelos vídeos):
    - arco: 0,72 entre pernas, 0,60 de altura no eixo das dobradiças
    - tubo redondo ~33 mm; pernas quadradas 34 mm com faixa refletiva
-   - haste telescópica: tubo externo 28 mm, interno 22 mm, ponteira de borracha
-   - garfo embaixo da barra de cima; cadeado de latão na haste
+   - haste telescópica: tubo grosso de 28 mm em cima, com a ponteira de borracha,
+     e tubo fino de 22 mm embaixo, saindo da base
+   - garfo embaixo da barra de cima, com o pino que prende a ponta da haste
+   - a base da haste fica atrás das bases do arco; cadeado de latão na haste
+
+   A haste nunca sai do garfo. Quando o arco tomba para a frente ou levanta,
+   ela gira nas duas pontas e o tubo grosso corre sobre o fino.
 
    Rolagem (p de 0 a 1, ida e volta):
-   0,00–0,08 deitada · 0,08–0,42 o arco levanta · 0,42–0,64 a haste sobe
-   0,66–0,82 a haste estica e encaixa no garfo · 0,85–0,97 entra o cadeado
+   0,00–0,08 deitada · 0,08–0,66 o arco levanta e a haste vem junto
+   0,66–0,85 em pé · 0,85–0,97 entra o cadeado
    ===================================================================== */
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
@@ -32,14 +37,15 @@ const r = 0.0168;        // raio do tubo redondo
 const SQ = 0.034;        // perna quadrada
 const LEG_SQ = 0.32;     // até onde a perna é quadrada
 const GROUND = -0.036;   // chão (o pino fica 3,6 cm acima)
-const ZB = 0.12;         // base da haste, à frente das bases do arco
-const T = new THREE.Vector3(0, H - 0.045, 0);              // onde a ponteira encaixa
-const L_ARMED = sqrt(T.y * T.y + (T.z - ZB) * (T.z - ZB)); // comprimento da haste armada
-const A_ARMED = atan2(T.z - ZB, T.y);                      // inclinação da haste armada
-const A_FOLD_ARCH = -(90 + 1.8) * DEG;                     // arco deitado, a barra encosta no chão
-const A_FOLD_STRUT = -91 * DEG;
-const TOP_IN = 0.36, TOP_OUT = L_ARMED - 0.013;            // topo do tubo interno: encolhido e esticado
-const LOCK_Y = 0.285;                                      // furo do cadeado na haste
+const ZS = -0.12;        // base da haste, atrás das bases do arco
+const T = new THREE.Vector3(0, H - 0.07, 0);               // pino do garfo, onde a ponta da haste fica presa
+const L_ARMED = sqrt(T.y * T.y + (T.z - ZS) * (T.z - ZS)); // da base da haste ao pino, com a trava em pé
+const A_FOLD_ARCH = (90 + 1.8) * DEG;                      // arco tombado para a frente, a barra encosta no chão
+const PIN_DOWN = 0.012;                                    // o pino passa 1,2 cm abaixo do topo do tubo grosso
+const TOP_OUT = L_ARMED + PIN_DOWN;                        // topo do tubo grosso com a trava em pé
+const OUTER_LEN = 0.52;                                    // tubo grosso, de cima (com a ponteira)
+const INNER_TOP = 0.47;                                    // até onde vai o tubo fino, que sai da base
+const LOCK_Y = 0.42;                                       // furo do cadeado, perto do topo, como nas fotos
 
 /* ---------------- texturas feitas em canvas ---------------- */
 function gridTexture(base, line, cells = 8, jitter = 0.08) {
@@ -226,36 +232,36 @@ function makeArch(M) {
     side.position.set(sx * 0.0205, H - r - 0.037, 0); garfo.add(side);
   }
   const gpin = new THREE.Mesh(new THREE.CylinderGeometry(0.0042, 0.0042, 0.05, 16), M.paint);
-  gpin.rotation.z = PI / 2; gpin.position.set(0, H - 0.07, 0.022); garfo.add(gpin);
+  gpin.rotation.z = PI / 2; gpin.position.copy(T); garfo.add(gpin); // o pino atravessa o garfo e a haste
   g.add(garfo);
   return shadowy(g);
 }
 
-// a haste telescópica: tubo externo fixo na dobradiça, tubo interno com a ponteira que estica
+// a haste telescópica, como nas fotos da peça: o tubo fino sai da dobradiça da base e o grosso,
+// com a ponteira de borracha, fica preso no pino do garfo e corre sobre o fino
 function makeStrut(M) {
   const g = new THREE.Group();
-  const outer = box(0.028, 0.30, 0.028, 0.003, M.paint); outer.position.y = 0.02 + 0.15; g.add(outer);
-  // furos do tubo externo
-  for (const y of [LOCK_Y, 0.2]) for (const sx of [-1, 1]) {
-    const h = new THREE.Mesh(new THREE.CircleGeometry(0.0045, 20), M.hole);
-    h.rotation.y = sx * PI / 2; h.position.set(sx * 0.0143, y, 0); g.add(h);
-  }
-  // furo da dobradiça
+  // dobradiça da base e furo do pino
+  const knuckle = box(0.028, 0.03, 0.028, 0.006, M.paint); knuckle.position.y = 0.012; g.add(knuckle);
   for (const sx of [-1, 1]) {
     const h = new THREE.Mesh(new THREE.CircleGeometry(0.0042, 20), M.hole);
     h.rotation.y = sx * PI / 2; h.position.set(sx * 0.0143, 0, 0); g.add(h);
   }
-  const bottomCap = box(0.028, 0.03, 0.028, 0.006, M.paint); bottomCap.position.y = 0.012; g.add(bottomCap);
+  // tubo fino, preso na base
+  const thin = box(0.0215, INNER_TOP - 0.015, 0.0215, 0.0025, M.paint);
+  thin.position.y = (INNER_TOP + 0.015) / 2; g.add(thin);
 
-  const inner = new THREE.Group();
-  const it = box(0.0215, 0.34, 0.0215, 0.0025, M.paint); it.position.y = -0.17; inner.add(it);
-  const cap = box(0.03, 0.026, 0.03, 0.006, M.rubber); cap.position.y = 0.013; inner.add(cap);
-  for (const y of [LOCK_Y - TOP_OUT, 0.2 - TOP_OUT]) for (const sx of [-1, 1]) {
-    const h = new THREE.Mesh(new THREE.CircleGeometry(0.0042, 20), M.hole);
-    h.rotation.y = sx * PI / 2; h.position.set(sx * 0.0111, y, 0); inner.add(h);
+  // tubo grosso, que corre: a origem do grupo é o topo dele
+  const slide = new THREE.Group();
+  const outer = box(0.028, OUTER_LEN, 0.028, 0.003, M.paint); outer.position.y = -OUTER_LEN / 2; slide.add(outer);
+  const cap = box(0.03, 0.026, 0.03, 0.006, M.rubber); cap.position.y = 0.013; slide.add(cap);
+  // furo do cadeado: fica em frente ao do tubo fino quando a trava está em pé
+  for (const sx of [-1, 1]) {
+    const h = new THREE.Mesh(new THREE.CircleGeometry(0.0045, 20), M.hole);
+    h.rotation.y = sx * PI / 2; h.position.set(sx * 0.0143, LOCK_Y - TOP_OUT, 0); slide.add(h);
   }
-  g.add(inner);
-  return { group: shadowy(g), inner };
+  g.add(slide);
+  return { group: shadowy(g), slide };
 }
 
 // cadeado de latão: a alça passa no furo da haste (eixo X) e o corpo fica pendurado
@@ -360,14 +366,14 @@ async function init() {
   // bases
   const baseL = makeBase(M, SQ + 0.002); baseL.position.x = -W / 2; model.add(baseL);
   const baseR = makeBase(M, SQ + 0.002); baseR.position.x = W / 2; model.add(baseR);
-  const baseS = makeBase(M, 0.03); baseS.position.z = ZB; model.add(baseS);
+  const baseS = makeBase(M, 0.03); baseS.position.z = ZS; model.add(baseS);
 
   // arco
   const archPivot = new THREE.Group(); model.add(archPivot);
   archPivot.add(makeArch(M));
 
   // haste
-  const strutPivot = new THREE.Group(); strutPivot.position.z = ZB; model.add(strutPivot);
+  const strutPivot = new THREE.Group(); strutPivot.position.z = ZS; model.add(strutPivot);
   const strut = makeStrut(M); strutPivot.add(strut.group);
 
   // cadeado (preso à haste)
@@ -383,12 +389,13 @@ async function init() {
 
   /* ---------- pose para um progresso p ---------- */
   function pose(p) {
-    const ta = easeInOut(sub(p, 0.08, 0.42));
-    archPivot.rotation.x = lerp(A_FOLD_ARCH, 0, ta);
-    const ts = easeInOut(sub(p, 0.42, 0.64));
-    strutPivot.rotation.x = lerp(A_FOLD_STRUT, A_ARMED, ts);
-    const te = easeInOut(sub(p, 0.66, 0.82));
-    strut.inner.position.y = lerp(TOP_IN, TOP_OUT, te);
+    const ta = easeInOut(sub(p, 0.08, 0.66));
+    const th = lerp(A_FOLD_ARCH, 0, ta);
+    archPivot.rotation.x = th;
+    // a haste vai da base dela até o pino do garfo, que gira junto com o arco
+    const py = T.y * cos(th), pz = T.y * sin(th) - ZS;
+    strutPivot.rotation.x = atan2(pz, py);
+    strut.slide.position.y = sqrt(py * py + pz * pz) + PIN_DOWN;
     const tl = sub(p, 0.85, 0.97);
     lockHold.visible = tl > 0;
     const slide = easeOut(sub(tl, 0, 0.55));
@@ -396,10 +403,10 @@ async function init() {
     lock.group.position.set(-0.2 * (1 - slide), 0.05 * (1 - slide), 0);
     lock.group.rotation.x = lerp(-0.25, 1.2, swing);
     lock.shackle.position.x = 0.012 * (1 - sub(tl, 0.75, 1));
-    blob.position.z = lerp(-0.28, -0.02, ta);
+    blob.position.z = lerp(0.26, -0.06, ta);
     blob.scale.set(1, lerp(1.25, 0.55, ta), 1);
     // degrau atual
-    const st = p < 0.08 ? 0 : p < 0.42 ? 1 : p < 0.66 ? 2 : p < 0.85 ? 3 : 4;
+    const st = p < 0.08 ? 0 : p < 0.36 ? 1 : p < 0.85 ? 2 : 3;
     steps.forEach((li, i) => { li.classList.toggle("is-done", i < st); li.classList.toggle("is-now", i === st); });
     return ta;
   }
@@ -412,7 +419,9 @@ async function init() {
   function placeCamera(ta, mx, my) {
     const el = lerp(42, 13, ta) * DEG - my * 6 * DEG;
     const dist = NARROW.matches ? lerp(fitDist() * 1.12, fitDist(), ta) : lerp(2.5, 2.35, ta);
-    target.set(0, lerp(0.02, 0.27, ta), lerp(-0.22, 0.02, ta));
+    // mira no meio da peça, girando junto com ela
+    const cz = lerp(0.24, -0.02, ta) + model.position.z, ry = rig.rotation.y;
+    target.set(cz * sin(ry), lerp(0.02, 0.27, ta), cz * cos(ry));
     camera.position.set(target.x, target.y + dist * sin(el), target.z + dist * cos(el));
     camera.lookAt(target);
   }
@@ -440,7 +449,7 @@ async function init() {
     return span > 0 ? clamp01(-rc.top / span) : 0;
   };
 
-  pose(0); placeCamera(0, 0, 0);
+  pose(0); rig.rotation.y = -34 * DEG; placeCamera(0, 0, 0);
   try { await renderer.compileAsync(scene, camera); } catch (e) {}
 
   let pv = reduce ? 1 : progress(), last = performance.now(), lastKey = "", shown = false, raf = 0, visible = true, lastDraw = 0;
