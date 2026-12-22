@@ -24,6 +24,8 @@ Igual ao do DFC: texto gigante em Anton, logo no canto superior esquerdo e, no v
 
 Enquanto a loja está fora do ar, o site pede contato. O botão verde do WhatsApp, (19) 98603-9773, fica em todas as telas, e "Quero a minha" leva ao formulário (`site/solicitar.js`). As respostas chegam por e-mail pelo FormSubmit, e o endereço não aparece na página. Os detalhes estão no `CLAUDE.md`. Print do site no ar: `previas/formulario-e-whatsapp.jpg`.
 
+Depois da solicitação vem "Seja parceiro" (`#parceiros`), o cadastro de quem quer ser representante ou instalador: nome completo, WhatsApp, cidade e estado. Chega pelo mesmo caminho, por e-mail.
+
 ## Cores
 
 | | |

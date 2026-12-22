@@ -129,11 +129,11 @@
       </figure>
       <div class="ed__texto">
         <p class="ed__kicker">Uma história de garagem</p>
-        <h2 class="ed__heading" id="ed-hist-titulo">A vaga 6 era do Marcelo. No papel.</h2>
+        <h2 class="ed__heading" id="ed-hist-titulo">A vaga 6 era do Ricardo. No papel.</h2>
         <p class="ed__serif">Toda noite era igual. Ele saía do trabalho, pegava o trânsito da Norte-Sul e, ao descer a rampa, já sabia: tinha alguém na vaga dele. Um visitante, um vizinho “só por cinco minutos”, um carro que ninguém sabia de&nbsp;quem&nbsp;era.</p>
-        <p>Marcelo tentou de tudo. Bilhete no para-brisa, conversa com o síndico, cone emprestado da portaria. O cone sumia; o bilhete voava; a conversa rendia um “vou ver isso”. A vaga continuava sendo dele só na escritura.</p>
+        <p>Ricardo tentou de tudo. Bilhete no para-brisa, conversa com o síndico, cone emprestado da portaria. O cone sumia; o bilhete voava; a conversa rendia um “vou ver isso”. A vaga continuava sendo dele só na escritura.</p>
         <p>Até que ele parou de pedir e passou a trancar. Hoje, quando sai de manhã, levanta o arco, estica a haste, fecha o cadeado. São quatro gestos. Quando volta, a vaga 6 está do jeito que ele deixou: vazia, esperando&nbsp;por&nbsp;ele.</p>
-        <p class="ed__nota">O Marcelo é um personagem. Mas, se você mora em prédio ou tem um comércio com estacionamento, provavelmente conhece alguém igual a ele. Talvez&nbsp;seja&nbsp;você.</p>
+        <p class="ed__nota">O Ricardo é um personagem. Mas, se você mora em prédio ou tem um comércio com estacionamento, provavelmente conhece alguém igual a ele. Talvez&nbsp;seja&nbsp;você.</p>
       </div>
     </article>
 
@@ -141,8 +141,8 @@
       <p class="ed-azul__frase">A vaga é sua.<br>Mesmo quando você não está nela.</p>
       <ul class="ed-azul__lista">
         <li><b>Aço pintado</b> em vermelho brilhante, que aguenta sol e chuva.</li>
-        <li><b>Faixa refletiva</b> Avery Dennison, com aprovação Senatran impressa.</li>
-        <li><b>Três bases</b> presas no chão, com dobradiça de pino.</li>
+        <li><b>Faixa refletiva</b> com aprovação dos órgãos regulamentadores.</li>
+        <li><b>Três bases</b> presas no chão, com dobradiça e parafusos.</li>
         <li><b>Haste telescópica</b> com ponteira de borracha e furo para cadeado.</li>
       </ul>
       <a class="ed-btn ed-btn--claro" href="#solicitar">Quero a minha <span aria-hidden="true">→</span></a>
@@ -195,9 +195,92 @@
   </div>
 </section>
 
+<!-- ================= PARCEIROS: representante e instalador (o cadastro vai por e-mail, ver solicitar.js) ================= -->
+<section class="vl-sol vl-parc" id="parceiros" aria-labelledby="parc-titulo">
+  <div class="vl-sol__wrap">
+    <div class="vl-sol__head">
+      <p class="vl-film__kicker">Trabalhe com a gente</p>
+      <h2 class="vl-film__title" id="parc-titulo">Seja <span class="is-red">parceiro</span>.</h2>
+      <p class="vl-sol__lead">Tem loja ou faz instalação? Cadastre-se como representante ou instalador da Vaga Lock. A gente chama você pelo&nbsp;WhatsApp.</p>
+      <ul class="vl-parc__tipos">
+        <li class="vl-parc__tipo">
+          <h3>Representante</h3>
+          <p>Para quem quer vender a Vaga Lock na sua cidade. Você recebe a tabela de preço de&nbsp;representante.</p>
+          <a class="vl-parc__botao" href="#cadastro" data-tipo="Representante">Quero ser representante <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="vl-parc__tipo">
+          <h3>Instalador</h3>
+          <p>Para quem faz instalação. Você recebe dicas de como instalar e mexer&nbsp;na&nbsp;peça.</p>
+          <a class="vl-parc__botao" href="#cadastro" data-tipo="Instalador">Quero ser instalador <span aria-hidden="true">→</span></a>
+        </li>
+      </ul>
+    </div>
+
+    <form class="vl-sol__form" id="cadastro" novalidate>
+      <fieldset class="vl-campo vl-campo--largo">
+        <legend>Quero ser</legend>
+        <div class="vl-chips vl-chips--2">
+          <label><input type="radio" name="tipo" value="Representante"><span>Representante</span></label>
+          <label><input type="radio" name="tipo" value="Instalador"><span>Instalador</span></label>
+        </div>
+      </fieldset>
+      <div class="vl-campo vl-campo--largo">
+        <label for="p-nome">Nome completo</label>
+        <input id="p-nome" name="nome" type="text" autocomplete="name" required aria-required="true" maxlength="80">
+      </div>
+      <div class="vl-campo vl-campo--largo">
+        <label for="p-whats">WhatsApp</label>
+        <input id="p-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(19) 90000-0000" required aria-required="true" maxlength="16">
+      </div>
+      <div class="vl-campo">
+        <label for="p-cidade">Cidade</label>
+        <input id="p-cidade" name="cidade" type="text" autocomplete="address-level2" required aria-required="true" maxlength="60">
+      </div>
+      <div class="vl-campo">
+        <label for="p-uf">Estado</label>
+        <select id="p-uf" name="estado" autocomplete="address-level1" required aria-required="true">
+          <option value="">Escolha</option>
+          <option value="AC">Acre</option>
+          <option value="AL">Alagoas</option>
+          <option value="AP">Amapá</option>
+          <option value="AM">Amazonas</option>
+          <option value="BA">Bahia</option>
+          <option value="CE">Ceará</option>
+          <option value="DF">Distrito Federal</option>
+          <option value="ES">Espírito Santo</option>
+          <option value="GO">Goiás</option>
+          <option value="MA">Maranhão</option>
+          <option value="MT">Mato Grosso</option>
+          <option value="MS">Mato Grosso do Sul</option>
+          <option value="MG">Minas Gerais</option>
+          <option value="PA">Pará</option>
+          <option value="PB">Paraíba</option>
+          <option value="PR">Paraná</option>
+          <option value="PE">Pernambuco</option>
+          <option value="PI">Piauí</option>
+          <option value="RJ">Rio de Janeiro</option>
+          <option value="RN">Rio Grande do Norte</option>
+          <option value="RS">Rio Grande do Sul</option>
+          <option value="RO">Rondônia</option>
+          <option value="RR">Roraima</option>
+          <option value="SC">Santa Catarina</option>
+          <option value="SP">São Paulo</option>
+          <option value="SE">Sergipe</option>
+          <option value="TO">Tocantins</option>
+        </select>
+      </div>
+      <!-- isca para robô: gente não vê nem preenche -->
+      <div class="vl-mel" aria-hidden="true"><label for="p-mel">Não preencha</label><input id="p-mel" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
+      <button class="vl-sol__enviar" type="submit">Enviar cadastro <span aria-hidden="true">→</span></button>
+      <p class="vl-sol__status" role="status" aria-live="polite"></p>
+      <p class="vl-sol__nota">Seus dados servem só para a gente falar com você sobre a parceria.</p>
+    </form>
+  </div>
+</section>
+
 <footer class="vl-rodape" id="contato">
   <img src="img/vaga-lock-horizontal.svg" alt="Vaga Lock" width="150" height="32">
-  <p>Campinas-SP · <a href="https://wa.me/5519986039773" target="_blank" rel="noopener">(19) 98603-9773</a></p>
+  <p>Campinas-SP · <a href="https://wa.me/5519986039773" target="_blank" rel="noopener">(19) 98603-9773</a> · <a href="#parceiros">Seja parceiro</a></p>
 </footer>
 
 <!-- botão flutuante do WhatsApp (em todas as telas) -->
