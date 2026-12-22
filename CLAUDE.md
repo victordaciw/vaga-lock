@@ -21,8 +21,17 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 
 ## O vídeo
 
-- `previas/vaga-lock-cinematico.mp4` (28 s, 16:9): 5 planos gerados no Higgsfield (Seedance 2.5, 1080p, 80 créditos cada) a partir das fotos de `previas/higgsfield/`, trilha composta em código (sem direito autoral) e o logo no fim. Os clipes crus estão em `previas/higgsfield/clipes/`.
+- `previas/vaga-lock-cinematico.mp4` (25,5 s, 16:9): 5 planos do Higgsfield, trilha composta em código (sem direito autoral) e o logo no fim. Os clipes ficam em `previas/higgsfield/clipes/`.
+- Para remontar, rode `python3 ferramentas/video/montar.py`.
+  - Ele compõe a trilha, junta os planos e grava o vídeo do site e o quadrado do celular, com as capas (`site/media/`).
+  - Os trechos de cada plano e o momento do estalo do cadeado ficam no topo do script.
+- Corrigido em 22/12/2026, com 50 créditos (detalhes em `previas/higgsfield/roteiro.md`):
+  - o cadeado só aparece com a trava armada;
+  - a haste fica sempre presa no garfo e nunca sobe sozinha;
+  - o cadeado fecha na mão;
+  - o endereço na barra é ".com.br".
 - No site, a seção `#como-funciona` mostra a versão leve (`site/media/`), muda, com botão para ligar o som.
+  - Ao trocar o vídeo, mude o `?v=` dos quatro endereços dele no `index.html`. Senão, quem já viu o site pode continuar vendo o antigo.
 
 ## As seções depois do vídeo
 
@@ -32,7 +41,7 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 - Textos da peça pedidos em 21/12/2026 (bloco azul):
   - a faixa refletiva fica "com aprovação dos órgãos regulamentadores". O site não cita a marca da fita (Avery Dennison) nem o Senatran, embora os dois apareçam impressos na faixa (`docs/vaga-lock-a-peca.md`);
   - as três bases ficam "presas no chão, com dobradiça e parafusos".
-- O plano 5 do Higgsfield escreve ".com.jr" na barra: não usar quadros dele onde o texto aparece.
+- O plano 5 antigo do Higgsfield (até 21/12/2026) escrevia ".com.jr" na barra. O de agora já diz ".com.br", mas confira o texto antes de usar quadros de qualquer plano gerado.
 - **A loja está fora do ar desde 15/12/2026**, a pedido do Victor. Ele vai vender as primeiras peças por conta própria e ainda não tem CNPJ.
   - O site não mostra preço, montagem, cadeado nem carrinho, nem no celular nem no computador.
   - O trecho tirado e o passo a passo para voltar estão em `guardado/loja.html`.

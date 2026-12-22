@@ -44,3 +44,27 @@ Use o prompt em inglês: os modelos de vídeo entendem melhor.
 - Modelo de vídeo com Image to Video (o mais novo que tiver na sua conta), 5 s, 1080p.
 - Se a peça deformar (o arco entortar, letra errada), gere de novo ou corte o trecho; letra pequena costuma sair errada, por isso o close do texto vem da foto real.
 - Baixe os clipes e me mande aqui pelo clipe do chat: eu junto, corrijo a cor para bater com o site e ponho a trilha e o logo.
+
+---
+
+## Correções de 22/12/2026
+
+Na revisão de 21/12/2026, o vídeo tinha quatro erros sobre a peça:
+
+1. O cadeado aparecia com a trava deitada e levantando (planos 1 e 2). Na peça real, ele só entra depois que ela está armada.
+2. No plano 3, a haste subia e entrava no garfo por baixo. Na peça real, a haste fica sempre presa no garfo e acompanha o arco quando ele levanta e abaixa.
+3. O plano 4 mostrava o cadeado já fechado. Faltava mostrar o cadeado entrando para travar.
+4. No plano 5, o cadeado estava torto, e a barra dizia ".com.jr".
+
+O que foi feito, com 50 créditos:
+
+| Plano | Correção | Ferramenta |
+|---|---|---|
+| 1 e 2 | O cadeado foi apagado, e o resto ficou igual. | FLUX 3 Video Edit, 5 créditos cada |
+| 3 | O mesmo clipe, usado só a partir de 1,5 s, quando a haste já está no garfo. | Corte na montagem |
+| 4 | Refeito: uma mão fecha o cadeado. O plano termina no primeiro quadro do plano 5, então a câmera fecha o cadeado e se afasta sem corte. | Seedance 2.6, 720p, 35 créditos |
+| 5 | O cadeado ficou reto, e a barra passou a dizer ".com.br". | FLUX 3 Video Edit, 5 créditos |
+
+- Os clipes em `clipes/` são os novos. Os antigos continuam no histórico do git.
+- A montagem é feita por `ferramentas/video/montar.py`. Ele refaz a trilha com um impacto em cada corte e com o estalo no momento em que o cadeado fecha.
+- Nos planos 4 e 5, o arco do cadeado abraça a haste pela frente, como no plano 4 antigo, que foi aprovado na revisão. Na peça real, ele passa pelo furo da haste.
