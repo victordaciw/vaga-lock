@@ -10,9 +10,9 @@ A Vaga Lock é uma **trava de vaga**: uma barreira de aço que fica presa no ch�
 
 1. **Arco em U (a barreira).** Tubo de aço com cantos arredondados, pintado de vermelho brilhante. Na barra de cima está escrito em branco "www.vagalock.com.br". As duas pernas do U são de tubo quadrado e terminam em dobradiças.
 2. **Duas bases do arco.** Chapas vermelhas dobradas em U, presas no chão, cada uma com um pino de dobradiça. As pernas do arco giram nesses pinos.
-3. **Faixas refletivas.** Nas pernas, perto das bases, há faixa refletiva prata quadriculada, que brilha forte com o farol, e faixa vermelha refletiva. Nas faixas aparecem impressos "APROVADO SENATRAN" e a marca **Avery Dennison** (fabricante da fita refletiva).
+3. **Duas faixas refletivas de segurança**, uma em cada perna, perto da base (é assim que o Victor quer que o site diga, desde 22/12/2026). Em cada uma há faixa refletiva prata quadriculada, que brilha forte com o farol, e faixa vermelha refletiva. Nas faixas aparecem impressos "APROVADO SENATRAN" e a marca **Avery Dennison** (fabricante da fita refletiva).
 4. **Haste de apoio (o braço que arma).** Tubo quadrado vermelho, **telescópico**: um tubo mais fino corre dentro de um mais grosso, e os dois têm furos. O tubo fino gira numa terceira base no chão, no meio, entre as bases do arco e um pouco atrás delas. O tubo grosso fica em cima e tem uma **ponteira de borracha preta**.
-5. **Garfo.** Um suporte em U com pino, soldado embaixo da barra de cima do arco. O pino atravessa a ponta da haste, logo abaixo da ponteira, e ela fica presa ali o tempo todo, com a trava deitada ou em pé.
+5. **Garfo.** Um suporte em U com pino, soldado embaixo da barra de cima do arco. O pino atravessa a ponta da haste, logo abaixo da ponteira, e ela fica presa ali o tempo todo, com a trava deitada ou em pé. A haste já vem presa no garfo de fábrica: ninguém a encaixa na hora de armar (o Victor disse em 22/12/2026 que ela "já vem chumbada").
 
 ## Como funciona
 
@@ -21,7 +21,7 @@ A Vaga Lock é uma **trava de vaga**: uma barreira de aço que fica presa no ch�
 **Abrindo e armando:**
 1. Levanta-se o arco: ele gira nas duas bases até ficar em pé.
 2. A haste vem junto, sem sair do garfo: ela gira nas duas pontas e o tubo grosso corre sobre o fino. Com o arco em pé, ela fica quase em pé, levemente inclinada, da base dela até o garfo.
-3. Com os furos dos dois tubos alinhados, passa-se o **cadeado** (nas fotos, um Pado LT-30 de latão) pela haste, perto do topo. Ele trava o comprimento da haste, e o arco não deita. A vaga está bloqueada.
+3. Com os furos dos dois tubos alinhados, passa-se o **cadeado** (nas fotos, um Pado LT-30 de latão) pela haste, perto do topo. O arco do cadeado entra pelo furo, que atravessa a haste de um lado ao outro: o corpo do cadeado fica pendurado de um lado da haste e a curva do arco sai do outro (fotos IMG_1863, IMG_1864 e IMG_1870). Ele não abraça a haste por fora. O cadeado trava o comprimento da haste, e o arco não deita. A vaga está bloqueada.
 
 **Abaixando:** o caminho inverso. Abre o cadeado e tomba o arco para a frente, para o lado contrário ao da base da haste. A haste vai junto, presa no garfo, e deita dentro do U. O dono passa com o carro por cima.
 
@@ -33,7 +33,7 @@ Na revisão de 21/12/2026 ficou claro que a haste não sobe separada nem sai do 
 
 - Aço pintado de vermelho brilhante (pintura eletrostática, a confirmar).
 - Endereço do site em branco na barra de cima.
-- Faixas refletivas prata e vermelha nas pernas.
+- Duas faixas refletivas de segurança, prata e vermelha, uma em cada perna.
 - Ponteira de borracha preta na ponta da haste.
 
 ## A confirmar no site ou com o fabricante

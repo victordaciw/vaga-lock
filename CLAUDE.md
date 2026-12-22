@@ -29,17 +29,17 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 - Para remontar, rode `python3 ferramentas/video/montar.py`.
   - Ele compõe a trilha, junta os planos e grava o vídeo do site e o quadrado do celular, com as capas (`site/media/`).
   - Os trechos de cada plano e o momento do estalo do cadeado ficam no topo do script.
-- Corrigido em 22/12/2026, com 50 créditos (detalhes em `previas/higgsfield/roteiro.md`):
+- Corrigido em duas rodadas em 22/12/2026 (detalhes e créditos em `previas/higgsfield/roteiro.md`):
   - o cadeado só aparece com a trava armada;
-  - a haste fica sempre presa no garfo e nunca sobe sozinha;
+  - a haste vem presa no garfo pelo pino, de fábrica ("já vem chumbada", nas palavras do Victor), e nunca sobe sozinha nem encaixa;
+  - o plano 3 mostra o garfo com a haste já presa, parado: só a câmera anda;
+  - o cadeado passa pelo furo da haste, como nas fotos IMG_1863, IMG_1864 e IMG_1870: o corpo fica de um lado da haste e a curva do arco sai do outro;
   - o cadeado fecha na mão;
   - o endereço na barra é ".com.br".
-- Em 22/12/2026 o Victor decidiu deixar o vídeo como está, com duas diferenças da peça real. Não ofereça refazer:
-  - no plano 2, a base da haste aparece na frente do arco (na peça, ela fica atrás);
-  - nos planos 4 e 5, o cadeado abraça a haste por fora, em vez de passar pelo furo.
+- Ficou uma diferença da peça real, que o Victor decidiu deixar em 22/12/2026. Não ofereça refazer: no plano 2, a base da haste aparece na frente do arco (na peça, ela fica atrás).
 - No site, a seção `#como-funciona` mostra a versão leve (`site/media/`), muda, com botão para ligar o som.
   - Ao trocar o vídeo, mude o `?v=` dos quatro endereços dele no `index.html`. Senão, quem já viu o site pode continuar vendo o antigo.
-- As fotos dos passos 1, 2 e 4 e a da história (`site/img/`) são quadros dos planos 1, 2, 4 e 5 corrigidos. A do passo 3 vem do plano 3, que não mudou. Se refizer um plano, corte de novo a foto dele.
+- As fotos dos passos 1 a 4 e a da história (`site/img/`) são quadros dos planos 1 a 5. A do passo 4 é o último quadro do plano 4, com o cadeado fechado pelo furo. Se refizer um plano, corte de novo a foto dele e mude o `?v=` dela no `index.html`.
 
 ## As seções depois do vídeo
 
@@ -47,7 +47,7 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 - A história do "Ricardo, vaga 6" é **ficção** pedida pelo Victor e está marcada no site como personagem. Não transformar em depoimento real.
   - Até 21/12/2026 o personagem se chamava Marcelo. O nome foi trocado a pedido: não volte a usar "Marcelo".
 - Textos da peça pedidos em 21/12/2026 (bloco azul):
-  - a faixa refletiva fica "com aprovação dos órgãos regulamentadores". O site não cita a marca da fita (Avery Dennison) nem o Senatran, embora os dois apareçam impressos na faixa (`docs/vaga-lock-a-peca.md`);
+  - são "duas faixas refletivas de segurança" (pedido de 22/12/2026, no passo 2, na lista do vídeo e no bloco azul), "com aprovação dos órgãos regulamentadores". O site não cita a marca da fita (Avery Dennison) nem o Senatran, embora os dois apareçam impressos na faixa (`docs/vaga-lock-a-peca.md`);
   - as três bases ficam "presas no chão, com dobradiça e parafusos".
 - O plano 5 antigo do Higgsfield (até 21/12/2026) escrevia ".com.jr" na barra. O de agora já diz ".com.br", mas confira o texto antes de usar quadros de qualquer plano gerado.
 - **A loja está fora do ar desde 15/12/2026**, a pedido do Victor. Ele vai vender as primeiras peças por conta própria e ainda não tem CNPJ.
@@ -96,7 +96,7 @@ Comece pelo `README.md` e por `docs/vaga-lock-a-peca.md`, que explica a peça.
 - O agente `diagramador` (`.claude/agents/diagramador.md`) passa o site pelo filtro de diagramação.
   - A régua dele é `ferramentas/diagramacao/medir.mjs`.
   - As regras, com a fonte de cada uma, estão em `docs/diagramacao/regras.md`.
-  - Antes de mexer no layout, rode a régua e compare com `docs/diagramacao/medicoes/atual.md`: 1 erro e 31 atenções em 6 larguras, em 22/12/2026, já com a seção de parceiros, os textos novos da haste e o visual B (Garagem). A medição de 01/12 (1 erro e 36 atenções) está em `depois.md`.
+  - Antes de mexer no layout, rode a régua e compare com `docs/diagramacao/medicoes/atual.md`: 3 erros e 27 atenções em 6 larguras, em 22/12/2026 à noite, já com a seção de parceiros, o visual B (Garagem) e os textos das duas faixas e da haste. Os 3 erros são dos 4 passos lado a lado em 1440 px, a exceção consciente listada abaixo. A medição de 01/12 (1 erro e 36 atenções) está em `depois.md`.
   - A régua não conta como seção o que é `position: fixed`, como o botão do WhatsApp, nem o enfeite com `aria-hidden`, como a faixa vermelha.
 - As escalas ficam no `:root` de `site/vaga-lock.css`. Não use tamanho solto: escolha um degrau.
   - Letra: `--t-rotulo` 12 (13 no celular), `--t-nota` 14, `--t-texto` 16, `--t-lead` 18, `--t-sub` 22, `--t-h3` 28 e `--t-num` 36. Os títulos de vitrine em Anton ficam fora da escala.

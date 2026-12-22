@@ -31,13 +31,13 @@ CARTAO = os.path.join(RAIZ, "ferramentas", "video", "cartao-logo.png")
 PLANOS = [
     ("plano-1.mp4", 0.0, 5.0, None),   # deitada na garagem, sem cadeado
     ("plano-2.mp4", 0.0, 5.0, None),   # o arco levanta e a haste vem junto, presa no garfo
-    ("plano-3.mp4", 1.5, 5.0, None),   # a haste presa no garfo; o começo, em que ela entra por baixo, fica de fora
-    # A mão fecha o cadeado. O zoom de 3% faz o último quadro bater com o primeiro do plano 5.
-    ("plano-4.mp4", 0.0, 4.25, "scale=1318:742:flags=lanczos,crop=1280:720:8:0"),
+    ("plano-3.mp4", 0.3, 3.8, None),   # a haste presa no garfo pelo pino: nada se mexe, só a câmera se aproxima
+    # A mão fecha o cadeado, com o arco passando pelo furo da haste. O último quadro é o primeiro do plano 5.
+    ("plano-4.mp4", 0.0, 4.25, None),
     ("plano-5.mp4", 0.0, 121 / 24, None),  # a câmera se afasta e mostra a trava armada
 ]
 FUSAO_4_5 = 0.25        # o 4 passa para o 5 numa fusão curta: é o mesmo quadro, a câmera só começa a se afastar
-ESTALO_NO_PLANO_4 = 2.21  # segundos depois do começo do plano 4 em que o cadeado fecha
+ESTALO_NO_PLANO_4 = 1.65  # segundos depois do começo do plano 4 em que o cadeado fecha (quadro 40 do clipe)
 DURACAO_CARTAO = 3.0
 FPS = 24
 
